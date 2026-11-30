@@ -520,11 +520,15 @@ function plugnmeet_pluginfile($course, $cm, $context, $filearea, $args, $forcedo
 /**
  * Build client config
  */
-function get_plugnmeet_config($assetspath) {
+function get_plugnmeet_config($assetspath, $serverurl = '') {
     $config = get_config('mod_plugnmeet');
 
+    if (empty($serverurl)) {
+        $serverurl = $config->plugnmeet_server_url;
+    }
+
     $plugnmeetconfig = [
-        'serverUrl' => $config->plugnmeet_server_url,
+        'serverUrl' => $serverurl,
         'staticAssetsPath' => $assetspath,
         'enableDynacast' => (bool)$config->enable_dynacast,
         'enableSimulcast' => (bool)$config->enable_simulcast,

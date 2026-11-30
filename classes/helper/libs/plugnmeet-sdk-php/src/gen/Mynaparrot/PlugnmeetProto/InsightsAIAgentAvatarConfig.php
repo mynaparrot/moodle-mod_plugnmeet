@@ -18,14 +18,15 @@ class InsightsAIAgentAvatarConfig extends \Google\Protobuf\Internal\Message
      */
     protected $is_enabled = false;
     /**
-     * Optional avatar provider: "beyond_presence", "anam", or "simli".
+     * Optional avatar provider: "beyond_presence", "anam", "simli", or "tavus".
      * When omitted, the server-configured default avatar_provider is used.
      *
      * Generated from protobuf field <code>optional string provider = 2 [(.buf.validate.field) = {</code>
      */
     protected $provider = null;
     /**
-     * Optional provider-specific avatar / face ID.
+     * Optional provider-specific avatar / face ID. For Tavus it is "<face_id>"
+     * or "<face_id>/<pal_id>".
      * When omitted, the server-configured default avatar_id is used.
      *
      * Generated from protobuf field <code>optional string avatar_id = 3 [(.buf.validate.field) = {</code>
@@ -66,10 +67,11 @@ class InsightsAIAgentAvatarConfig extends \Google\Protobuf\Internal\Message
      *
      *     @type bool $is_enabled
      *     @type string $provider
-     *           Optional avatar provider: "beyond_presence", "anam", or "simli".
+     *           Optional avatar provider: "beyond_presence", "anam", "simli", or "tavus".
      *           When omitted, the server-configured default avatar_provider is used.
      *     @type string $avatar_id
-     *           Optional provider-specific avatar / face ID.
+     *           Optional provider-specific avatar / face ID. For Tavus it is "<face_id>"
+     *           or "<face_id>/<pal_id>".
      *           When omitted, the server-configured default avatar_id is used.
      *     @type int $max_avatar_minutes
      *           Optional cap on billable avatar video minutes for this room.
@@ -111,7 +113,7 @@ class InsightsAIAgentAvatarConfig extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Optional avatar provider: "beyond_presence", "anam", or "simli".
+     * Optional avatar provider: "beyond_presence", "anam", "simli", or "tavus".
      * When omitted, the server-configured default avatar_provider is used.
      *
      * Generated from protobuf field <code>optional string provider = 2 [(.buf.validate.field) = {</code>
@@ -133,7 +135,7 @@ class InsightsAIAgentAvatarConfig extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Optional avatar provider: "beyond_presence", "anam", or "simli".
+     * Optional avatar provider: "beyond_presence", "anam", "simli", or "tavus".
      * When omitted, the server-configured default avatar_provider is used.
      *
      * Generated from protobuf field <code>optional string provider = 2 [(.buf.validate.field) = {</code>
@@ -149,7 +151,8 @@ class InsightsAIAgentAvatarConfig extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Optional provider-specific avatar / face ID.
+     * Optional provider-specific avatar / face ID. For Tavus it is "<face_id>"
+     * or "<face_id>/<pal_id>".
      * When omitted, the server-configured default avatar_id is used.
      *
      * Generated from protobuf field <code>optional string avatar_id = 3 [(.buf.validate.field) = {</code>
@@ -171,7 +174,8 @@ class InsightsAIAgentAvatarConfig extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Optional provider-specific avatar / face ID.
+     * Optional provider-specific avatar / face ID. For Tavus it is "<face_id>"
+     * or "<face_id>/<pal_id>".
      * When omitted, the server-configured default avatar_id is used.
      *
      * Generated from protobuf field <code>optional string avatar_id = 3 [(.buf.validate.field) = {</code>

@@ -51,6 +51,10 @@ class GetClientFilesRes extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>optional string msg_key = 9;</code>
      */
     protected $msg_key = null;
+    /**
+     * Generated from protobuf field <code>optional string server_url = 10;</code>
+     */
+    protected $server_url = null;
 
     /**
      * Constructor.
@@ -67,6 +71,7 @@ class GetClientFilesRes extends \Google\Protobuf\Internal\Message
      *     @type array<string>|\Google\Protobuf\Internal\RepeatedField $js_files
      *     @type string $static_assets_path
      *     @type string $msg_key
+     *     @type string $server_url
      * }
      */
     public function __construct($data = NULL) {
@@ -296,6 +301,38 @@ class GetClientFilesRes extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkString($var, True);
         $this->msg_key = $var;
+
+        return $this;
+    }
+
+    /**
+     * Generated from protobuf field <code>optional string server_url = 10;</code>
+     * @return string
+     */
+    public function getServerUrl()
+    {
+        return isset($this->server_url) ? $this->server_url : '';
+    }
+
+    public function hasServerUrl()
+    {
+        return isset($this->server_url);
+    }
+
+    public function clearServerUrl()
+    {
+        unset($this->server_url);
+    }
+
+    /**
+     * Generated from protobuf field <code>optional string server_url = 10;</code>
+     * @param string $var
+     * @return $this
+     */
+    public function setServerUrl($var)
+    {
+        GPBUtil::checkString($var, True);
+        $this->server_url = $var;
 
         return $this;
     }

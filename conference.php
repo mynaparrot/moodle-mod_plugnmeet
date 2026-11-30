@@ -77,7 +77,12 @@ if (empty($jsfiles) || empty($cssfiles)) {
     );
 }
 
-$assetspath = $config->plugnmeet_server_url . "/assets";
+$serverurl = $config->plugnmeet_server_url;
+if (!empty($fileres->getServerUrl())) {
+    $serverurl = $fileres->getServerUrl();
+}
+
+$assetspath = rtrim($serverurl, "/") . "/assets";
 if (!empty($fileres->getStaticAssetsPath())) {
     $assetspath = $fileres->getStaticAssetsPath();
 }
@@ -95,7 +100,7 @@ $csstag = "";
 foreach ($cssfiles as $file) {
     $csstag .= '<link href="' . $assetspath . '/css/' . $file . '" rel="stylesheet" />' . "\n\t";
 }
-$cnfscript = get_plugnmeet_config($assetspath);
+$cnfscript = get_plugnmeet_config($assetspath, $serverurl);
 
 $title = format_string($moduleinstance->name);
 
