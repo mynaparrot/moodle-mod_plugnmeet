@@ -34,6 +34,7 @@ use core_external\external_single_structure;
 use mod_plugnmeet\helper\plugNmeetConnect;
 use mod_plugnmeet\helper\RoomHelper;
 use mod_plugnmeet\helper\ExtensionManager;
+use mod_plugnmeet\helper\KnowledgeSources;
 use moodle_exception;
 use moodle_url;
 use Exception;
@@ -135,11 +136,13 @@ class create_room extends external_api {
             }
         }
 
+        $knowledgefileurls = KnowledgeSources::get_file_urls($context, (int)$instance->id);
+
         // Pre-assign breakout rooms from course groups.
         $roommetadata = self::build_preassigned_rooms($roommetadata, $cm->course, $context);
 
         // Strip Moodle-only settings and normalize the AI agent features.
-        $roommetadata = self::prepare_ai_agent_features($roommetadata, $config, (bool)$instance->allow_guest);
+        $roommetadata = self::prepare_ai_agent_features($roommetadata, $config, (bool)$instance->allow_guest, $knowledgefileurls);
 
         $connect = new plugNmeetConnect($config);
         $logouturl = (new \moodle_url('/mod/plugnmeet/view.php', ['id' => $cm->id, 'returned' => 'true']))->out(false);
@@ -294,10 +297,16 @@ class create_room extends external_api {
      * @param array $roommetadata The decoded room metadata.
      * @param \stdClass $config The plugin configuration.
      * @param bool $allowguest Whether guests may join without a Moodle account.
+     * @param array $knowledgefileurls Uploaded knowledge file URLs.
      * @return array The modified room metadata.
      * @throws moodle_exception When a controlled AI session has no participant.
      */
-    private static function prepare_ai_agent_features(array $roommetadata, \stdClass $config, bool $allowguest = false): array {
+    private static function prepare_ai_agent_features(
+        array $roommetadata,
+        \stdClass $config,
+        bool $allowguest = false,
+        array $knowledgefileurls = []
+    ): array {
         $activitymode = $roommetadata['activity_mode'] ?? 'conference';
         $enablemcp = !empty($roommetadata['enable_mcp_servers']);
         $enableaiagent = (bool)($config->enable_ai_agent ?? 1);
@@ -398,9 +407,19 @@ class create_room extends external_api {
         $ai['allow_notepad_write'] = (bool)($ai['allow_notepad_write'] ?? true);
         $ai['allow_chat_message'] = (bool)($ai['allow_chat_message'] ?? true);
 
-        if (!empty($config->ai_allow_web_fetch_global ?? 1) && !empty($ai['allow_web_fetch'])) {
+        // Knowledge sources enable the tool; the server needs no separate switch.
+        $urls = [];
+        if (!empty($config->ai_allow_web_fetch_global ?? 1)) {
+            $urls = array_merge(
+                self::normalize_urls($ai['allowed_knowledge_urls'] ?? ''),
+                $knowledgefileurls
+            );
+            $urls = array_slice(array_values(array_unique($urls)), 0, KnowledgeSources::MAX_SOURCES);
+        }
+
+        if ($urls) {
             $ai['allow_web_fetch'] = true;
-            $ai['allowed_knowledge_urls'] = self::normalize_urls($ai['allowed_knowledge_urls'] ?? '');
+            $ai['allowed_knowledge_urls'] = $urls;
         } else {
             $ai['allow_web_fetch'] = false;
             unset($ai['allowed_knowledge_urls']);
@@ -595,15 +614,13 @@ class create_room extends external_api {
      * @return array
      */
     private static function normalize_urls($value): array {
-        $items = is_array($value) ? $value : preg_split('/[\r\n]+/', (string)$value);
         $urls = [];
-        foreach ($items as $item) {
-            $item = trim((string)$item);
-            if (str_starts_with($item, 'https://') && \core_text::strlen($item) <= 1024 && !in_array($item, $urls, true)) {
-                $urls[] = $item;
+        foreach (KnowledgeSources::parse_urls($value) as $url) {
+            if (KnowledgeSources::is_valid_url($url)) {
+                $urls[] = $url;
             }
         }
 
-        return array_slice($urls, 0, 32);
+        return array_slice($urls, 0, KnowledgeSources::MAX_SOURCES);
     }
 }

@@ -29,6 +29,7 @@ global $CFG;
 require_once($CFG->dirroot . '/course/moodleform_mod.php');
 
 use mod_plugnmeet\helper\ExtensionManager;
+use mod_plugnmeet\helper\KnowledgeSources;
 use mod_plugnmeet\helper\RoomHelper;
 
 /**
@@ -759,6 +760,28 @@ class mod_plugnmeet_mod_form extends moodleform_mod {
         $mform->setDefault($maxminutes, $this->get_default_session_minutes($config));
         $mform->addHelpButton($maxminutes, 'ai_max_session_minutes', 'mod_plugnmeet');
 
+        if (!empty($config->ai_allow_web_fetch_global ?? 1)) {
+            $mform->addElement(
+                'static',
+                'ai_knowledge_sources_heading',
+                get_string('ai_knowledge_sources', 'mod_plugnmeet'),
+                html_writer::div(get_string('ai_knowledge_sources_desc', 'mod_plugnmeet'), 'text-muted')
+            );
+
+            $mform->addElement('filemanager', 'knowledge_file', get_string('ai_knowledge_files', 'mod_plugnmeet'), null, [
+                'subdirs' => 0,
+                'maxfiles' => KnowledgeSources::MAX_FILES,
+                'maxbytes' => KnowledgeSources::MAX_FILE_BYTES,
+                'accepted_types' => KnowledgeSources::SUPPORTED_EXTENSIONS,
+            ]);
+            $mform->setType('knowledge_file', PARAM_INT);
+            $mform->addHelpButton('knowledge_file', 'ai_knowledge_files', 'mod_plugnmeet');
+
+            $mform->addElement('textarea', "{$prefix}[allowed_knowledge_urls]", get_string('ai_allowed_knowledge_urls', 'mod_plugnmeet'), ['rows' => 3, 'cols' => 60]);
+            $mform->setType("{$prefix}[allowed_knowledge_urls]", PARAM_RAW);
+            $mform->addHelpButton("{$prefix}[allowed_knowledge_urls]", 'ai_allowed_knowledge_urls', 'mod_plugnmeet');
+        }
+
         // Advanced settings.
         $mform->addElement('textarea', "{$prefix}[allowed_subtopics]", get_string('ai_allowed_subtopics', 'mod_plugnmeet'), ['rows' => 3, 'cols' => 60]);
         $mform->setType("{$prefix}[allowed_subtopics]", PARAM_TEXT);
@@ -793,17 +816,6 @@ class mod_plugnmeet_mod_form extends moodleform_mod {
             $mform->addElement('advcheckbox', "{$prefix}[{$field}]", get_string("ai_{$field}", 'mod_plugnmeet'));
             $mform->setDefault("{$prefix}[{$field}]", 1);
             $mform->setAdvanced("{$prefix}[{$field}]");
-        }
-
-        if (!empty($config->ai_allow_web_fetch_global ?? 1)) {
-            $mform->addElement('advcheckbox', "{$prefix}[allow_web_fetch]", get_string('ai_allow_web_fetch', 'mod_plugnmeet'));
-            $mform->setDefault("{$prefix}[allow_web_fetch]", 0);
-            $mform->setAdvanced("{$prefix}[allow_web_fetch]");
-
-            $mform->addElement('textarea', "{$prefix}[allowed_knowledge_urls]", get_string('ai_allowed_knowledge_urls', 'mod_plugnmeet'), ['rows' => 3, 'cols' => 60]);
-            $mform->setType("{$prefix}[allowed_knowledge_urls]", PARAM_RAW);
-            $mform->setAdvanced("{$prefix}[allowed_knowledge_urls]");
-            $mform->disabledIf("{$prefix}[allowed_knowledge_urls]", "{$prefix}[allow_web_fetch]", 'eq', 0);
         }
 
         // Advanced settings: the activity the student has to complete.
@@ -990,6 +1002,8 @@ class mod_plugnmeet_mod_form extends moodleform_mod {
      * Moodle validation
      */
     public function validation($data, $files) {
+        global $CFG;
+
         $errors = parent::validation($data, $files);
 
         if ($data['available'] && $data['deadline'] && $data['deadline'] < $data['available']) {
@@ -1061,6 +1075,39 @@ class mod_plugnmeet_mod_form extends moodleform_mod {
             }
             if ($milestoneerror) {
                 $errors["{$aipath}[activity_rules][required_milestones]"] = get_string('error_ai_required_milestones', 'mod_plugnmeet');
+            }
+
+            $draftitemid = (int)($data['knowledge_file'] ?? 0);
+            $draftfiles = $draftitemid ? file_get_all_files_in_draftarea($draftitemid) : [];
+            $filecount = count($draftfiles);
+            $filetoolarge = false;
+            foreach ($draftfiles as $draftfile) {
+                $filetoolarge = $filetoolarge || (int)$draftfile->size > KnowledgeSources::MAX_FILE_BYTES;
+            }
+            $knowledgeurls = KnowledgeSources::parse_urls($ai['allowed_knowledge_urls'] ?? '');
+
+            $invalidurl = false;
+            foreach ($knowledgeurls as $url) {
+                $invalidurl = $invalidurl || !KnowledgeSources::is_valid_url($url);
+            }
+
+            if ($invalidurl) {
+                $errors["{$aipath}[allowed_knowledge_urls]"] = get_string('error_ai_knowledge_url_invalid', 'mod_plugnmeet');
+            } else if ($filetoolarge) {
+                $errors['knowledge_file'] = get_string(
+                    'error_ai_knowledge_file_too_large',
+                    'mod_plugnmeet',
+                    display_size(KnowledgeSources::MAX_FILE_BYTES)
+                );
+            } else if ($filecount + count($knowledgeurls) > KnowledgeSources::MAX_SOURCES) {
+                $errorkey = $filecount > 0 ? 'knowledge_file' : "{$aipath}[allowed_knowledge_urls]";
+                $errors[$errorkey] = get_string(
+                    'error_ai_knowledge_sources_limit',
+                    'mod_plugnmeet',
+                    KnowledgeSources::MAX_SOURCES
+                );
+            } else if ($filecount > 0 && !KnowledgeSources::is_valid_url($CFG->wwwroot)) {
+                $errors['knowledge_file'] = get_string('error_ai_knowledge_site_not_public', 'mod_plugnmeet');
             }
 
             if ($isaitutor) {
@@ -1162,5 +1209,18 @@ class mod_plugnmeet_mod_form extends moodleform_mod {
         $draftitemid = file_get_submitted_draft_itemid('preload_file');
         file_prepare_draft_area($draftitemid, $this->context->id, 'mod_plugnmeet', 'preload_file', $this->current->id, ['subdirs' => 0, 'maxfiles' => 1]);
         $defaultvalues['preload_file'] = $draftitemid;
+
+        if ($this->_form->elementExists(KnowledgeSources::FILEAREA)) {
+            $knowledgedraft = file_get_submitted_draft_itemid(KnowledgeSources::FILEAREA);
+            file_prepare_draft_area(
+                $knowledgedraft,
+                $this->context->id,
+                'mod_plugnmeet',
+                KnowledgeSources::FILEAREA,
+                $this->current->id ?? 0,
+                ['subdirs' => 0, 'maxfiles' => KnowledgeSources::MAX_FILES]
+            );
+            $defaultvalues[KnowledgeSources::FILEAREA] = $knowledgedraft;
+        }
     }
 }

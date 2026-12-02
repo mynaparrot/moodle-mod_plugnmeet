@@ -26,6 +26,7 @@
 use mod_plugnmeet\completion\custom_completion;
 use mod_plugnmeet\helper\plugNmeetConnect;
 use mod_plugnmeet\helper\ExtensionManager;
+use mod_plugnmeet\helper\KnowledgeSources;
 use mod_plugnmeet\helper\RoomHelper;
 
 defined('MOODLE_INTERNAL') || die();
@@ -102,6 +103,18 @@ function plugnmeet_add_instance(stdClass $data, $mform = null) {
         unset($data->preload_file); // Field not exists in DB, just temporary field.
     }
 
+    if (isset($data->knowledge_file)) {
+        file_save_draft_area_files(
+            $data->knowledge_file,
+            context_module::instance($data->coursemodule)->id,
+            'mod_plugnmeet',
+            KnowledgeSources::FILEAREA,
+            $data->id,
+            ['subdirs' => 0, 'maxfiles' => KnowledgeSources::MAX_FILES]
+        );
+        unset($data->knowledge_file);
+    }
+
     plugnmeet_grade_item_update($data);
 
     // Update calendar event.
@@ -173,6 +186,18 @@ function plugnmeet_update_instance(stdClass $data, $mform = null) {
         unset($data->preload_file); // Field not exists in DB, just temporary field.
     }
 
+    if (isset($data->knowledge_file)) {
+        file_save_draft_area_files(
+            $data->knowledge_file,
+            context_module::instance($data->coursemodule)->id,
+            'mod_plugnmeet',
+            KnowledgeSources::FILEAREA,
+            $data->id,
+            ['subdirs' => 0, 'maxfiles' => KnowledgeSources::MAX_FILES]
+        );
+        unset($data->knowledge_file);
+    }
+
     $result = $DB->update_record('plugnmeet', $data);
 
     plugnmeet_grade_item_update($data);
@@ -233,6 +258,7 @@ function plugnmeet_delete_instance($id) {
     $cm = get_coursemodule_from_instance('plugnmeet', $id);
     if ($cm) {
         $fs->delete_area_files(context_module::instance($cm->id)->id, 'mod_plugnmeet', 'preload_file', $id);
+        $fs->delete_area_files(context_module::instance($cm->id)->id, 'mod_plugnmeet', KnowledgeSources::FILEAREA, $id);
     }
 
     $result = $DB->delete_records('plugnmeet', ['id' => $plugnmeet->id]);
@@ -494,15 +520,16 @@ function plugnmeet_pluginfile($course, $cm, $context, $filearea, $args, $forcedo
         return false;
     }
 
-    // For preloaded files, background images, and custom logos, we MUST skip require_login
+    // Public files (whiteboard preload, branding, AI knowledge) MUST skip require_login
     // because the PlugNmeet server or unauthenticated users (e.g. on guest join)
     // might need to download them directly without a Moodle session.
-    $publicareas = ['preload_file', 'background_image', 'custom_logo'];
+    $publicareas = ['preload_file', 'background_image', 'custom_logo', KnowledgeSources::FILEAREA];
     if (!in_array($filearea, $publicareas)) {
         require_login($course, false, $cm);
     }
 
     $itemid = (int)array_shift($args);
+    $token = $filearea === KnowledgeSources::FILEAREA ? (string)array_shift($args) : '';
     $filename = array_pop($args);
     $filepath = '/' . implode('/', $args) . '/';
 
@@ -510,6 +537,10 @@ function plugnmeet_pluginfile($course, $cm, $context, $filearea, $args, $forcedo
     $file = $fs->get_file($context->id, 'mod_plugnmeet', $filearea, $itemid, $filepath, $filename);
 
     if (!$file || $file->is_directory()) {
+        return false;
+    }
+
+    if ($filearea === KnowledgeSources::FILEAREA && !KnowledgeSources::token_matches($file, $token)) {
         return false;
     }
 
