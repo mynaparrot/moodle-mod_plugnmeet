@@ -209,6 +209,7 @@ class CompletionHelper {
             'recommended_warm_up' => (string)($summary['continuation']['recommended_warm_up'] ?? ''),
             'unfinished_subtopics' => array_values((array)($summary['continuation']['unfinished_subtopics'] ?? [])),
             'previous_session_context_prompt' => (string)($summary['continuation']['previous_session_context_prompt'] ?? ''),
+            'speech_evaluation' => (array)($summary['speech_evaluation'] ?? []),
             'generated_at' => (string)($summary['generated_at'] ?? ''),
         ];
 

@@ -416,6 +416,54 @@ class artifacts_controller {
         $context['has_progress_log'] = !empty($progresslog);
         $context['progress_log'] = $progresslog;
 
+        $speech = (array)($summary['speech_evaluation'] ?? []);
+        $rawverdict = (string)($speech['overall_verdict'] ?? '');
+        $recurringissues = [];
+        foreach ((array)($speech['recurring_issues'] ?? []) as $issue) {
+            $recurringissues[] = [
+                'segment' => (string)($issue['segment'] ?? ''),
+                'heard' => (string)($issue['heard'] ?? ''),
+                'expected' => (string)($issue['expected'] ?? ''),
+                'tip' => (string)($issue['tip'] ?? ''),
+                'occurrences' => (int)($issue['occurrences'] ?? 0),
+            ];
+        }
+        $speechattempts = [];
+        foreach ((array)($speech['attempts'] ?? []) as $attempt) {
+            $pronunciationissues = [];
+            foreach ((array)($attempt['pronunciation_issues'] ?? []) as $issue) {
+                $pronunciationissues[] = [
+                    'segment' => (string)($issue['segment'] ?? ''),
+                    'heard' => (string)($issue['heard'] ?? ''),
+                    'expected' => (string)($issue['expected'] ?? ''),
+                    'tip' => (string)($issue['tip'] ?? ''),
+                ];
+            }
+            $attemptverdict = (string)($attempt['verdict'] ?? '');
+            $speechattempts[] = [
+                'name' => (string)(($attempt['name'] ?? '') ?: ($attempt['user_id'] ?? '')),
+                'language' => (string)($attempt['language'] ?? ''),
+                'expected_text' => (string)($attempt['expected_text'] ?? ''),
+                'phonetic_heard' => (string)($attempt['phonetic_heard'] ?? ''),
+                'intended_text' => (string)($attempt['intended_text'] ?? ''),
+                'pronunciation_score' => (int)($attempt['pronunciation_score'] ?? 0),
+                'verdict' => ucfirst(str_replace('_', ' ', $attemptverdict)),
+                'verdict_badge_class' => RoomHelper::verdict_badge_class($attemptverdict),
+                'pronunciation_issues' => $pronunciationissues,
+                'grammar_issues' => array_values((array)($attempt['grammar_issues'] ?? [])),
+            ];
+        }
+        $context['has_speech_evaluation'] = !empty($speech);
+        $context['speech_total_evaluations'] = (int)($speech['total_evaluations'] ?? 0);
+        $context['speech_average_score'] = max(0, min(100, (int)($speech['average_pronunciation_score'] ?? 0)));
+        $context['speech_overall_verdict'] = ucfirst(str_replace('_', ' ', $rawverdict));
+        $context['speech_verdict_badge_class'] = RoomHelper::verdict_badge_class($rawverdict);
+        $context['speech_languages'] = array_values((array)($speech['languages'] ?? []));
+        $context['has_speech_recurring_issues'] = !empty($recurringissues);
+        $context['speech_recurring_issues'] = $recurringissues;
+        $context['has_speech_attempts'] = !empty($speechattempts);
+        $context['speech_attempts'] = $speechattempts;
+
         $context['whiteboard_used'] = !empty($workspace['whiteboard_used'])
             ? get_string('yes', 'mod_plugnmeet')
             : get_string('no', 'mod_plugnmeet');
@@ -537,6 +585,7 @@ class artifacts_controller {
                 'total_quizzes' => (int)($cached['quiz_total'] ?? 0),
                 'accuracy_percent' => (int)($cached['quiz_accuracy_percent'] ?? 0),
             ],
+            'speech_evaluation' => (array)($cached['speech_evaluation'] ?? []),
             'continuation' => [
                 'next_session_focus' => (string)($cached['next_session_focus'] ?? ''),
                 'recommended_warm_up' => (string)($cached['recommended_warm_up'] ?? ''),

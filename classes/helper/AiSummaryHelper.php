@@ -86,6 +86,10 @@ class AiSummaryHelper {
             $this->write_quiz($workbook, $header);
         }
 
+        if (!empty($this->context['has_speech_evaluation'])) {
+            $this->write_speech_evaluation($workbook, $header);
+        }
+
         if (!empty($this->context['has_progress_log'])) {
             $this->write_progress_log($workbook, $header);
         }
@@ -168,6 +172,13 @@ class AiSummaryHelper {
             $rows[get_string('ai_quizzes', 'mod_plugnmeet')] = $get('total_quizzes');
             $rows[get_string('ai_correct_responses', 'mod_plugnmeet')] = $get('correct_responses');
             $rows[get_string('ai_accuracy', 'mod_plugnmeet')] = $get('accuracy_percent') . '%';
+        }
+
+        if (!empty($context['has_speech_evaluation'])) {
+            $rows[get_string('ai_speech_total_evaluations', 'mod_plugnmeet')] = $get('speech_total_evaluations');
+            $rows[get_string('ai_speech_average_score', 'mod_plugnmeet')] = $get('speech_average_score');
+            $rows[get_string('ai_speech_overall_verdict', 'mod_plugnmeet')] = $get('speech_overall_verdict');
+            $rows[get_string('ai_speech_languages', 'mod_plugnmeet')] = implode(', ', (array)$get('speech_languages'));
         }
 
         return $rows;
@@ -270,6 +281,85 @@ class AiSummaryHelper {
     }
 
     /**
+     * Writes the speech evaluation sheet.
+     *
+     * @param MoodleExcelWorkbook $workbook
+     * @param MoodleExcelFormat $header
+     * @return void
+     */
+    private function write_speech_evaluation(MoodleExcelWorkbook $workbook, MoodleExcelFormat $header): void {
+        $context = $this->context;
+        $sheet = $workbook->add_worksheet(get_string('ai_speech_evaluation', 'mod_plugnmeet'));
+        $sheet->set_column(0, 1, 22);
+        $sheet->set_column(2, 4, 30);
+        $sheet->set_column(5, 6, 14);
+        $sheet->set_column(7, 8, 40);
+
+        $rowindex = 0;
+        $hasattempts = !empty($context['has_speech_attempts']);
+        if ($hasattempts) {
+            $columns = [
+                get_string('ai_speech_student', 'mod_plugnmeet'),
+                get_string('ai_speech_language', 'mod_plugnmeet'),
+                get_string('ai_speech_expected_text', 'mod_plugnmeet'),
+                get_string('ai_speech_phonetic_heard', 'mod_plugnmeet'),
+                get_string('ai_speech_intended_text', 'mod_plugnmeet'),
+                get_string('ai_speech_score', 'mod_plugnmeet'),
+                get_string('ai_speech_verdict', 'mod_plugnmeet'),
+                get_string('ai_speech_pronunciation_issues', 'mod_plugnmeet'),
+                get_string('ai_speech_grammar_issues', 'mod_plugnmeet'),
+            ];
+            foreach ($columns as $column => $title) {
+                $sheet->write_string($rowindex, $column, $title, $header);
+            }
+
+            foreach ((array)($context['speech_attempts'] ?? []) as $attempt) {
+                $rowindex++;
+                $pronunciationissues = [];
+                foreach ((array)($attempt['pronunciation_issues'] ?? []) as $issue) {
+                    $pronunciationissues[] = (string)($issue['segment'] ?? '') . ' ('
+                        . (string)($issue['heard'] ?? '') . ' → ' . (string)($issue['expected'] ?? '') . '): '
+                        . (string)($issue['tip'] ?? '');
+                }
+                $sheet->write_string($rowindex, 0, (string)($attempt['name'] ?? ''));
+                $sheet->write_string($rowindex, 1, (string)($attempt['language'] ?? ''));
+                $sheet->write_string($rowindex, 2, (string)($attempt['expected_text'] ?? ''));
+                $sheet->write_string($rowindex, 3, (string)($attempt['phonetic_heard'] ?? ''));
+                $sheet->write_string($rowindex, 4, (string)($attempt['intended_text'] ?? ''));
+                $sheet->write_number($rowindex, 5, (int)($attempt['pronunciation_score'] ?? 0));
+                $sheet->write_string($rowindex, 6, (string)($attempt['verdict'] ?? ''));
+                $sheet->write_string($rowindex, 7, implode('; ', $pronunciationissues));
+                $sheet->write_string($rowindex, 8, implode('; ', (array)($attempt['grammar_issues'] ?? [])));
+            }
+        }
+
+        if (!empty($context['has_speech_recurring_issues'])) {
+            $rowindex = $hasattempts ? $rowindex + 2 : 0;
+            $sheet->write_string($rowindex, 0, get_string('ai_speech_recurring_issues', 'mod_plugnmeet'), $header);
+            $rowindex++;
+            $columns = [
+                get_string('ai_speech_segment', 'mod_plugnmeet'),
+                get_string('ai_speech_heard', 'mod_plugnmeet'),
+                get_string('ai_speech_expected', 'mod_plugnmeet'),
+                get_string('ai_speech_tip', 'mod_plugnmeet'),
+                get_string('ai_speech_occurrences', 'mod_plugnmeet'),
+            ];
+            foreach ($columns as $column => $title) {
+                $sheet->write_string($rowindex, $column, $title, $header);
+            }
+
+            foreach ((array)($context['speech_recurring_issues'] ?? []) as $issue) {
+                $rowindex++;
+                $sheet->write_string($rowindex, 0, (string)($issue['segment'] ?? ''));
+                $sheet->write_string($rowindex, 1, (string)($issue['heard'] ?? ''));
+                $sheet->write_string($rowindex, 2, (string)($issue['expected'] ?? ''));
+                $sheet->write_string($rowindex, 3, (string)($issue['tip'] ?? ''));
+                $sheet->write_number($rowindex, 4, (int)($issue['occurrences'] ?? 0));
+            }
+        }
+    }
+
+    /**
      * Writes the progress log sheet.
      *
      * @param MoodleExcelWorkbook $workbook
@@ -367,6 +457,45 @@ class AiSummaryHelper {
             $toolsused[] = ['name' => (string)$tool, 'count' => (int)$count];
         }
 
+        $speech = (array)($summary['speech_evaluation'] ?? []);
+        $rawverdict = (string)($speech['overall_verdict'] ?? '');
+        $recurringissues = [];
+        foreach ((array)($speech['recurring_issues'] ?? []) as $issue) {
+            $recurringissues[] = [
+                'segment' => (string)($issue['segment'] ?? ''),
+                'heard' => (string)($issue['heard'] ?? ''),
+                'expected' => (string)($issue['expected'] ?? ''),
+                'tip' => (string)($issue['tip'] ?? ''),
+                'occurrences' => (int)($issue['occurrences'] ?? 0),
+            ];
+        }
+
+        $speechattempts = [];
+        foreach ((array)($speech['attempts'] ?? []) as $attempt) {
+            $pronunciationissues = [];
+            foreach ((array)($attempt['pronunciation_issues'] ?? []) as $issue) {
+                $pronunciationissues[] = [
+                    'segment' => (string)($issue['segment'] ?? ''),
+                    'heard' => (string)($issue['heard'] ?? ''),
+                    'expected' => (string)($issue['expected'] ?? ''),
+                    'tip' => (string)($issue['tip'] ?? ''),
+                ];
+            }
+            $attemptverdict = (string)($attempt['verdict'] ?? '');
+            $speechattempts[] = [
+                'name' => (string)(($attempt['name'] ?? '') ?: ($attempt['user_id'] ?? '')),
+                'language' => (string)($attempt['language'] ?? ''),
+                'expected_text' => (string)($attempt['expected_text'] ?? ''),
+                'phonetic_heard' => (string)($attempt['phonetic_heard'] ?? ''),
+                'intended_text' => (string)($attempt['intended_text'] ?? ''),
+                'pronunciation_score' => (int)($attempt['pronunciation_score'] ?? 0),
+                'verdict' => ucfirst(str_replace('_', ' ', $attemptverdict)),
+                'verdict_badge_class' => RoomHelper::verdict_badge_class($attemptverdict),
+                'pronunciation_issues' => $pronunciationissues,
+                'grammar_issues' => array_values((array)($attempt['grammar_issues'] ?? [])),
+            ];
+        }
+
         return [
             'is_ai_session_summary' => true,
             'student_name' => (string)($userinfo['name'] ?? ''),
@@ -413,6 +542,16 @@ class AiSummaryHelper {
             'questions' => $questions,
             'has_progress_log' => !empty($progresslog),
             'progress_log' => $progresslog,
+            'has_speech_evaluation' => !empty($speech),
+            'speech_total_evaluations' => (int)($speech['total_evaluations'] ?? 0),
+            'speech_average_score' => max(0, min(100, (int)($speech['average_pronunciation_score'] ?? 0))),
+            'speech_overall_verdict' => ucfirst(str_replace('_', ' ', $rawverdict)),
+            'speech_verdict_badge_class' => RoomHelper::verdict_badge_class($rawverdict),
+            'speech_languages' => array_values((array)($speech['languages'] ?? [])),
+            'has_speech_recurring_issues' => !empty($recurringissues),
+            'speech_recurring_issues' => $recurringissues,
+            'has_speech_attempts' => !empty($speechattempts),
+            'speech_attempts' => $speechattempts,
         ];
     }
 }

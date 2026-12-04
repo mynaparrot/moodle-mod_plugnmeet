@@ -73,6 +73,44 @@
                 "passed": true
             }
         ],
+        "has_speech_evaluation": true,
+        "speech_total_evaluations": 4,
+        "speech_average_score": 78,
+        "speech_overall_verdict": "Acceptable",
+        "speech_verdict_badge_class": "bg-info text-dark",
+        "speech_languages": ["en", "es"],
+        "has_speech_recurring_issues": true,
+        "speech_recurring_issues": [
+            {
+                "segment": "th",
+                "heard": "fink",
+                "expected": "think",
+                "tip": "Place the tongue between the teeth.",
+                "occurrences": 3
+            }
+        ],
+        "has_speech_attempts": true,
+        "speech_attempts": [
+            {
+                "name": "Jane Doe",
+                "language": "en",
+                "expected_text": "I think so.",
+                "phonetic_heard": "I fink so.",
+                "intended_text": "I think so.",
+                "pronunciation_score": 72,
+                "verdict": "Needs practice",
+                "verdict_badge_class": "bg-warning text-dark",
+                "pronunciation_issues": [
+                    {
+                        "segment": "th",
+                        "heard": "fink",
+                        "expected": "think",
+                        "tip": "Place the tongue between the teeth."
+                    }
+                ],
+                "grammar_issues": ["Missing article before the noun."]
+            }
+        ],
         "has_progress_log": true,
         "progress_log": [
             {
@@ -290,6 +328,107 @@
 </div>
 {{/has_questions}}
 {{/has_quiz}}
+
+{{#has_speech_evaluation}}
+<h5 class="mt-4">{{#str}}ai_speech_evaluation, mod_plugnmeet{{/str}}</h5>
+<div class="bg-light border rounded p-3 mt-2">
+    <div class="row text-center">
+        <div class="col-6 col-md-3 mb-3 mb-md-0">
+            <div class="h4 mb-0">{{speech_average_score}}</div>
+            <div class="small text-muted">{{#str}}ai_speech_average_score, mod_plugnmeet{{/str}}</div>
+        </div>
+        <div class="col-6 col-md-3 mb-3 mb-md-0">
+            <div class="h4 mb-0">{{speech_total_evaluations}}</div>
+            <div class="small text-muted">{{#str}}ai_speech_total_evaluations, mod_plugnmeet{{/str}}</div>
+        </div>
+        <div class="col-6 col-md-3 mb-3 mb-md-0">
+            <div class="h4 mb-0">
+                {{#speech_overall_verdict}}
+                <span class="badge {{speech_verdict_badge_class}}">{{speech_overall_verdict}}</span>
+                {{/speech_overall_verdict}}
+            </div>
+            <div class="small text-muted">{{#str}}ai_speech_overall_verdict, mod_plugnmeet{{/str}}</div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="h4 mb-0">
+                {{#speech_languages}}
+                <span class="badge bg-secondary text-white mr-1 mb-1">{{.}}</span>
+                {{/speech_languages}}
+            </div>
+            <div class="small text-muted">{{#str}}ai_speech_languages, mod_plugnmeet{{/str}}</div>
+        </div>
+    </div>
+</div>
+
+{{#has_speech_recurring_issues}}
+<div class="table-responsive mt-3">
+    <table class="generaltable">
+        <thead>
+            <tr>
+                <th>{{#str}}ai_speech_segment, mod_plugnmeet{{/str}}</th>
+                <th>{{#str}}ai_speech_heard, mod_plugnmeet{{/str}}</th>
+                <th>{{#str}}ai_speech_expected, mod_plugnmeet{{/str}}</th>
+                <th>{{#str}}ai_speech_tip, mod_plugnmeet{{/str}}</th>
+                <th class="text-center">{{#str}}ai_speech_occurrences, mod_plugnmeet{{/str}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#speech_recurring_issues}}
+            <tr>
+                <td>{{segment}}</td>
+                <td>{{heard}}</td>
+                <td>{{expected}}</td>
+                <td>{{tip}}</td>
+                <td class="text-center">{{occurrences}}</td>
+            </tr>
+            {{/speech_recurring_issues}}
+        </tbody>
+    </table>
+</div>
+{{/has_speech_recurring_issues}}
+
+{{#has_speech_attempts}}
+<div class="table-responsive mt-3">
+    <table class="generaltable">
+        <thead>
+            <tr>
+                <th>{{#str}}ai_speech_student, mod_plugnmeet{{/str}}</th>
+                <th>{{#str}}ai_speech_language, mod_plugnmeet{{/str}}</th>
+                <th>{{#str}}ai_speech_expected_text, mod_plugnmeet{{/str}}</th>
+                <th>{{#str}}ai_speech_phonetic_heard, mod_plugnmeet{{/str}}</th>
+                <th>{{#str}}ai_speech_intended_text, mod_plugnmeet{{/str}}</th>
+                <th class="text-center">{{#str}}ai_speech_score, mod_plugnmeet{{/str}}</th>
+                <th class="text-center">{{#str}}ai_speech_verdict, mod_plugnmeet{{/str}}</th>
+                <th>{{#str}}ai_speech_notes, mod_plugnmeet{{/str}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#speech_attempts}}
+            <tr>
+                <td>{{name}}</td>
+                <td>{{language}}</td>
+                <td>{{expected_text}}</td>
+                <td>{{phonetic_heard}}</td>
+                <td>{{intended_text}}</td>
+                <td class="text-center">{{pronunciation_score}}</td>
+                <td class="text-center">
+                    {{#verdict}}<span class="badge {{verdict_badge_class}}">{{verdict}}</span>{{/verdict}}
+                </td>
+                <td>
+                    {{#pronunciation_issues}}
+                    <div class="small">{{segment}} ({{heard}} &rarr; {{expected}}): {{tip}}</div>
+                    {{/pronunciation_issues}}
+                    {{#grammar_issues}}
+                    <div class="small">{{.}}</div>
+                    {{/grammar_issues}}
+                </td>
+            </tr>
+            {{/speech_attempts}}
+        </tbody>
+    </table>
+</div>
+{{/has_speech_attempts}}
+{{/has_speech_evaluation}}
 
 {{#has_progress_log}}
 <h5 class="mt-4">{{#str}}ai_progress_log, mod_plugnmeet{{/str}}</h5>

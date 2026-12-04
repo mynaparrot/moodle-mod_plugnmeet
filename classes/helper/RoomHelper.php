@@ -266,6 +266,25 @@ class RoomHelper {
     }
 
     /**
+     * Bootstrap badge class for a speech evaluation verdict.
+     *
+     * @param string $verdict
+     * @return string
+     */
+    public static function verdict_badge_class(string $verdict): string {
+        switch (strtolower(trim($verdict))) {
+            case 'native_like':
+                return 'bg-success text-white';
+            case 'acceptable':
+                return 'bg-info text-dark';
+            case 'needs_practice':
+                return 'bg-warning text-dark';
+            default:
+                return 'bg-secondary text-white';
+        }
+    }
+
+    /**
      * Write log by event
      *
      * @param string $objectid
