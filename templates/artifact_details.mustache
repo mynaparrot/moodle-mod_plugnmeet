@@ -36,6 +36,23 @@
             {"label": "Artifact ID", "value": "artifact123"},
             {"label": "Type", "value": "AI agent session summary"}
         ],
+        "has_usage_breakdown": true,
+        "usage_breakdown_has_audio": true,
+        "usage_breakdown": [
+            {
+                "role_label": "Pronunciation assessment",
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 0,
+                "has_audio": true,
+                "audio_formatted": "4m 12s"
+            }
+        ],
+        "usage_breakdown_total_prompt_tokens": 0,
+        "usage_breakdown_total_completion_tokens": 0,
+        "usage_breakdown_total_tokens": 0,
+        "usage_breakdown_total_audio_formatted": "4m 12s",
+        "has_usage_billing_note": false,
         "ai_summary_notice": ""
     }
 }}
@@ -67,6 +84,47 @@
     </tr>
     {{/details}}
 </table>
+
+{{#has_usage_breakdown}}
+<h5 class="mt-4">{{#str}}ai_usage_breakdown, mod_plugnmeet{{/str}}</h5>
+<div class="table-responsive mb-6">
+    <table class="generaltable">
+        <thead>
+            <tr>
+                <th>{{#str}}ai_role, mod_plugnmeet{{/str}}</th>
+                <th class="text-center">{{#str}}ai_prompt_tokens, mod_plugnmeet{{/str}}</th>
+                <th class="text-center">{{#str}}ai_completion_tokens, mod_plugnmeet{{/str}}</th>
+                <th class="text-center">{{#str}}ai_total_tokens, mod_plugnmeet{{/str}}</th>
+                {{#usage_breakdown_has_audio}}<th class="text-center">{{#str}}ai_billed_audio, mod_plugnmeet{{/str}}</th>{{/usage_breakdown_has_audio}}
+            </tr>
+        </thead>
+        <tbody>
+            {{#usage_breakdown}}
+            <tr>
+                <td>{{role_label}}</td>
+                <td class="text-center">{{prompt_tokens}}</td>
+                <td class="text-center">{{completion_tokens}}</td>
+                <td class="text-center">{{total_tokens}}</td>
+                {{#usage_breakdown_has_audio}}<td class="text-center">{{#has_audio}}{{audio_formatted}}{{/has_audio}}</td>{{/usage_breakdown_has_audio}}
+            </tr>
+            {{/usage_breakdown}}
+        </tbody>
+        <tfoot class="bg-light font-weight-bold">
+            <tr>
+                <td>{{#str}}total{{/str}}</td>
+                <td class="text-center">{{usage_breakdown_total_prompt_tokens}}</td>
+                <td class="text-center">{{usage_breakdown_total_completion_tokens}}</td>
+                <td class="text-center">{{usage_breakdown_total_tokens}}</td>
+                {{#usage_breakdown_has_audio}}<td class="text-center">{{usage_breakdown_total_audio_formatted}}</td>{{/usage_breakdown_has_audio}}
+            </tr>
+        </tfoot>
+    </table>
+</div>
+{{/has_usage_breakdown}}
+
+{{#has_usage_billing_note}}
+<div class="small text-muted mb-6">{{#str}}ai_cost_by_provider_note, mod_plugnmeet{{/str}}</div>
+{{/has_usage_billing_note}}
 
 {{#ai_summary_notice}}
 <div class="mt-4">{{{ai_summary_notice}}}</div>

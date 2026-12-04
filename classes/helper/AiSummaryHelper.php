@@ -159,13 +159,26 @@ class AiSummaryHelper {
             get_string('ai_next_session_focus', 'mod_plugnmeet') => $get('next_session_focus'),
             get_string('ai_recommended_warm_up', 'mod_plugnmeet') => $get('recommended_warm_up'),
             get_string('ai_unfinished_subtopics', 'mod_plugnmeet') => implode(', ', (array)$get('unfinished_subtopics')),
-            get_string('ai_total_tokens', 'mod_plugnmeet') => $get('usage_total_tokens'),
-            get_string('ai_estimated_cost', 'mod_plugnmeet') => $get('usage_total_estimated_cost'),
         ];
+
+        if (!empty($context['has_ai_usage'])) {
+            $rows[get_string('ai_total_tokens', 'mod_plugnmeet')] = $get('usage_total_tokens');
+            $rows[get_string('ai_estimated_cost', 'mod_plugnmeet')] = $get('usage_total_estimated_cost');
+            if (!empty($context['has_ai_usage_audio'])) {
+                $rows[get_string('ai_billed_audio', 'mod_plugnmeet')] = $get('usage_total_audio_formatted');
+            }
+        }
 
         if (!empty($context['has_avatar_usage'])) {
             $rows[get_string('ai_avatar_duration', 'mod_plugnmeet')] = $get('avatar_duration_formatted');
             $rows[get_string('ai_avatar_estimated_cost', 'mod_plugnmeet')] = $get('avatar_estimated_cost');
+            if (!empty($context['has_avatar_cost'])) {
+                $rows[get_string('ai_grand_total', 'mod_plugnmeet')] = $get('grand_total_estimated_cost');
+            }
+        }
+
+        if (!empty($context['has_unpriced_usage'])) {
+            $rows[get_string('ai_billing_note', 'mod_plugnmeet')] = get_string('ai_cost_by_provider_note', 'mod_plugnmeet');
         }
 
         if (!empty($context['has_quiz'])) {
@@ -195,8 +208,8 @@ class AiSummaryHelper {
     private function write_usage(MoodleExcelWorkbook $workbook, MoodleExcelFormat $header, MoodleExcelFormat $bold): void {
         $context = $this->context;
         $sheet = $workbook->add_worksheet(get_string('ai_token_usage', 'mod_plugnmeet'));
-        $sheet->set_column(0, 0, 20);
-        $sheet->set_column(1, 4, 20);
+        $sheet->set_column(0, 0, 24);
+        $sheet->set_column(1, 5, 20);
 
         $rowindex = 0;
         if (!empty($context['has_ai_usage'])) {
@@ -205,6 +218,7 @@ class AiSummaryHelper {
                 get_string('ai_prompt_tokens', 'mod_plugnmeet'),
                 get_string('ai_completion_tokens', 'mod_plugnmeet'),
                 get_string('ai_total_tokens', 'mod_plugnmeet'),
+                get_string('ai_billed_audio', 'mod_plugnmeet'),
                 get_string('ai_estimated_cost', 'mod_plugnmeet'),
             ];
             foreach ($columns as $column => $title) {
@@ -213,11 +227,12 @@ class AiSummaryHelper {
 
             foreach ((array)($context['ai_usage'] ?? []) as $usage) {
                 $rowindex++;
-                $sheet->write_string($rowindex, 0, (string)$usage['role']);
+                $sheet->write_string($rowindex, 0, (string)$usage['role_label']);
                 $sheet->write_number($rowindex, 1, (int)$usage['prompt_tokens']);
                 $sheet->write_number($rowindex, 2, (int)$usage['completion_tokens']);
                 $sheet->write_number($rowindex, 3, (int)$usage['total_tokens']);
-                $sheet->write_string($rowindex, 4, (string)$usage['estimated_cost']);
+                $sheet->write_string($rowindex, 4, (string)($usage['audio_formatted'] ?? ''));
+                $sheet->write_string($rowindex, 5, (string)$usage['estimated_cost']);
             }
 
             $rowindex++;
@@ -225,7 +240,8 @@ class AiSummaryHelper {
             $sheet->write_number($rowindex, 1, (int)($context['usage_total_prompt_tokens'] ?? 0), $bold);
             $sheet->write_number($rowindex, 2, (int)($context['usage_total_completion_tokens'] ?? 0), $bold);
             $sheet->write_number($rowindex, 3, (int)($context['usage_total_tokens'] ?? 0), $bold);
-            $sheet->write_string($rowindex, 4, (string)($context['usage_total_estimated_cost'] ?? ''), $bold);
+            $sheet->write_string($rowindex, 4, (string)($context['usage_total_audio_formatted'] ?? ''), $bold);
+            $sheet->write_string($rowindex, 5, (string)($context['usage_total_estimated_cost'] ?? ''), $bold);
         }
 
         if (!empty($context['has_avatar_usage'])) {
@@ -239,6 +255,17 @@ class AiSummaryHelper {
                 $sheet->write_string($rowindex, 0, get_string('ai_avatar_estimated_cost', 'mod_plugnmeet'), $bold);
                 $sheet->write_string($rowindex, 1, (string)($context['avatar_estimated_cost'] ?? ''));
             }
+        }
+
+        if (!empty($context['has_grand_total']) && !empty($context['has_avatar_usage'])) {
+            $rowindex += 2;
+            $sheet->write_string($rowindex, 0, get_string('ai_grand_total', 'mod_plugnmeet'), $bold);
+            $sheet->write_string($rowindex, 1, (string)($context['grand_total_estimated_cost'] ?? ''), $bold);
+        }
+
+        if (!empty($context['has_unpriced_usage'])) {
+            $rowindex += 2;
+            $sheet->write_string($rowindex, 0, get_string('ai_cost_by_provider_note', 'mod_plugnmeet'));
         }
     }
 
@@ -408,30 +435,6 @@ class AiSummaryHelper {
         $continuation = (array)($summary['continuation'] ?? []);
         $userinfo = (array)($summary['user_info'] ?? []);
 
-        $usagerows = [];
-        $prompttokens = 0;
-        $completiontokens = 0;
-        $totaltokens = 0;
-        $totalcost = 0.0;
-        foreach ((array)($summary['usage'] ?? []) as $role => $usage) {
-            $usagerows[] = [
-                'role' => ucfirst((string)$role),
-                'prompt_tokens' => (int)($usage['prompt_tokens'] ?? 0),
-                'completion_tokens' => (int)($usage['completion_tokens'] ?? 0),
-                'total_tokens' => (int)($usage['total_tokens'] ?? 0),
-                'estimated_cost' => number_format((float)($usage['total_tokens_estimated_cost'] ?? 0), 4),
-            ];
-            $prompttokens += (int)($usage['prompt_tokens'] ?? 0);
-            $completiontokens += (int)($usage['completion_tokens'] ?? 0);
-            $totaltokens += (int)($usage['total_tokens'] ?? 0);
-            $totalcost += (float)($usage['total_tokens_estimated_cost'] ?? 0);
-        }
-
-        $avatarusage = (array)($summary['avatar_usage'] ?? []);
-        $avatarduration = (int)($avatarusage['duration_sec'] ?? 0);
-        $avatarcost = isset($avatarusage['duration_sec_estimated_cost'])
-            ? (float)$avatarusage['duration_sec_estimated_cost'] : null;
-
         $questions = [];
         foreach ((array)($quiz['questions'] ?? []) as $question) {
             $questions[] = [
@@ -496,7 +499,7 @@ class AiSummaryHelper {
             ];
         }
 
-        return [
+        return array_merge([
             'is_ai_session_summary' => true,
             'student_name' => (string)($userinfo['name'] ?? ''),
             'student_user_id' => (string)(($userinfo['ex_user_id'] ?? '') ?: ($userinfo['user_id'] ?? '')),
@@ -525,16 +528,6 @@ class AiSummaryHelper {
             'next_session_focus' => (string)($continuation['next_session_focus'] ?? ''),
             'recommended_warm_up' => (string)($continuation['recommended_warm_up'] ?? ''),
             'unfinished_subtopics' => array_values((array)($continuation['unfinished_subtopics'] ?? [])),
-            'has_ai_usage' => !empty($usagerows),
-            'ai_usage' => $usagerows,
-            'usage_total_prompt_tokens' => $prompttokens,
-            'usage_total_completion_tokens' => $completiontokens,
-            'usage_total_tokens' => $totaltokens,
-            'usage_total_estimated_cost' => number_format($totalcost, 4),
-            'has_avatar_usage' => $avatarduration > 0,
-            'avatar_duration_formatted' => RoomHelper::format_duration($avatarduration),
-            'has_avatar_cost' => $avatarcost !== null,
-            'avatar_estimated_cost' => number_format((float)$avatarcost, 4),
             'has_quiz' => ((int)($quiz['total_quizzes'] ?? 0) > 0),
             'total_quizzes' => (int)($quiz['total_quizzes'] ?? 0),
             'correct_responses' => (int)($quiz['correct_responses'] ?? 0),
@@ -552,6 +545,6 @@ class AiSummaryHelper {
             'speech_recurring_issues' => $recurringissues,
             'has_speech_attempts' => !empty($speechattempts),
             'speech_attempts' => $speechattempts,
-        ];
+        ], RoomHelper::build_ai_usage($summary));
     }
 }

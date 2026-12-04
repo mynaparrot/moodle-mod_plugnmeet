@@ -192,17 +192,33 @@ class artifacts_controller {
             if ($metadata->hasTokenUsage()) {
                 $usage = $metadata->getTokenUsage();
                 $details[get_string('token_usage', 'mod_plugnmeet')] = $usage->getTotalTokens();
-                $details[get_string('estimated_cost', 'mod_plugnmeet')] = number_format($usage->getTotalTokensEstimatedCost(), 4);
+                $details[get_string('estimated_cost', 'mod_plugnmeet')] = $usage->hasTotalTokensEstimatedCost()
+                    ? number_format($usage->getTotalTokensEstimatedCost(), 4)
+                    : get_string('ai_cost_included', 'mod_plugnmeet');
+
+                $breakdown = RoomHelper::build_usage_breakdown_rows((array)$usage->getBreakdown());
+                $context['has_usage_breakdown'] = $breakdown['has_rows'];
+                $context['usage_breakdown'] = $breakdown['rows'];
+                $context['usage_breakdown_has_audio'] = $breakdown['has_audio'];
+                $context['usage_breakdown_total_prompt_tokens'] = $breakdown['total_prompt_tokens'];
+                $context['usage_breakdown_total_completion_tokens'] = $breakdown['total_completion_tokens'];
+                $context['usage_breakdown_total_tokens'] = $breakdown['total_tokens'];
+                $context['usage_breakdown_total_audio_formatted'] = $breakdown['total_audio_formatted'];
+                $context['has_usage_billing_note'] = !$usage->hasTotalTokensEstimatedCost();
             }
             if ($metadata->hasDurationUsage()) {
                 $usage = $metadata->getDurationUsage();
                 $details[get_string('duration_usage', 'mod_plugnmeet')] = $usage->getDurationSec() . 's';
-                $details[get_string('estimated_cost', 'mod_plugnmeet')] = number_format($usage->getDurationSecEstimatedCost(), 4);
+                $details[get_string('estimated_cost', 'mod_plugnmeet')] = $usage->hasDurationSecEstimatedCost()
+                    ? number_format($usage->getDurationSecEstimatedCost(), 4)
+                    : get_string('ai_cost_included', 'mod_plugnmeet');
             }
             if ($metadata->hasCharacterCountUsage()) {
                 $usage = $metadata->getCharacterCountUsage();
                 $details[get_string('character_count_usage', 'mod_plugnmeet')] = $usage->getTotalCharacters();
-                $details[get_string('estimated_cost', 'mod_plugnmeet')] = number_format($usage->getTotalCharactersEstimatedCost(), 4);
+                $details[get_string('estimated_cost', 'mod_plugnmeet')] = $usage->hasTotalCharactersEstimatedCost()
+                    ? number_format($usage->getTotalCharactersEstimatedCost(), 4)
+                    : get_string('ai_cost_included', 'mod_plugnmeet');
             }
         }
 
@@ -488,45 +504,7 @@ class artifacts_controller {
             || $context['has_unfinished_subtopics']
             || $context['previous_session_context_prompt'] !== '';
 
-        $usagerows = [];
-        $usageprompt = 0;
-        $usagecompletion = 0;
-        $usagetotal = 0;
-        $usagecost = 0.0;
-        foreach ((array)($summary['usage'] ?? []) as $role => $usage) {
-            $prompttokens = (int)($usage['prompt_tokens'] ?? 0);
-            $completiontokens = (int)($usage['completion_tokens'] ?? 0);
-            $totaltokens = (int)($usage['total_tokens'] ?? 0);
-            $cost = (float)($usage['total_tokens_estimated_cost'] ?? 0);
-            $usagerows[] = [
-                'role' => ucfirst((string)$role),
-                'prompt_tokens' => $prompttokens,
-                'completion_tokens' => $completiontokens,
-                'total_tokens' => $totaltokens,
-                'estimated_cost' => number_format($cost, 4),
-            ];
-            $usageprompt += $prompttokens;
-            $usagecompletion += $completiontokens;
-            $usagetotal += $totaltokens;
-            $usagecost += $cost;
-        }
-        $context['has_ai_usage'] = !empty($usagerows);
-        $context['ai_usage'] = $usagerows;
-        $context['usage_total_prompt_tokens'] = $usageprompt;
-        $context['usage_total_completion_tokens'] = $usagecompletion;
-        $context['usage_total_tokens'] = $usagetotal;
-        $context['usage_total_estimated_cost'] = number_format($usagecost, 4);
-
-        $avatarusage = (array)($summary['avatar_usage'] ?? []);
-        $avatardurationsec = (int)($avatarusage['duration_sec'] ?? 0);
-        $avatarcost = isset($avatarusage['duration_sec_estimated_cost'])
-            ? (float)$avatarusage['duration_sec_estimated_cost'] : null;
-
-        $context['has_avatar_usage'] = $avatardurationsec > 0;
-        $context['avatar_duration_formatted'] = RoomHelper::format_duration($avatardurationsec);
-        $context['avatar_duration_sec'] = $avatardurationsec;
-        $context['has_avatar_cost'] = $avatarcost !== null;
-        $context['avatar_estimated_cost'] = number_format((float)$avatarcost, 4);
+        $context = array_merge($context, RoomHelper::build_ai_usage($summary));
     }
 
     /**

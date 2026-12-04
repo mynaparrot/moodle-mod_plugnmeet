@@ -121,23 +121,32 @@
             }
         ],
         "has_ai_usage": true,
+        "has_ai_usage_audio": true,
         "ai_usage": [
             {
-                "role": "assistant",
-                "prompt_tokens": 1200,
-                "completion_tokens": 800,
-                "total_tokens": 2000,
+                "role": "speech_eval",
+                "role_label": "Pronunciation assessment",
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 0,
+                "has_audio": true,
+                "audio_formatted": "4m 12s",
+                "has_cost": true,
                 "estimated_cost": "0.0032"
             }
         ],
         "usage_total_prompt_tokens": 1200,
         "usage_total_completion_tokens": 800,
         "usage_total_tokens": 2000,
+        "usage_total_audio_formatted": "4m 12s",
         "usage_total_estimated_cost": "0.0032",
+        "has_unpriced_usage": false,
         "has_avatar_usage": true,
         "avatar_duration_formatted": "12m 30s",
         "has_avatar_cost": true,
-        "avatar_estimated_cost": "0.0450"
+        "avatar_estimated_cost": "0.0450",
+        "has_grand_total": true,
+        "grand_total_estimated_cost": "0.0482"
     }
 }}
 <div class="card mt-4">
@@ -461,19 +470,17 @@
         <thead>
             <tr>
                 <th>{{#str}}ai_role, mod_plugnmeet{{/str}}</th>
-                <th class="text-center">{{#str}}ai_prompt_tokens, mod_plugnmeet{{/str}}</th>
-                <th class="text-center">{{#str}}ai_completion_tokens, mod_plugnmeet{{/str}}</th>
                 <th class="text-center">{{#str}}ai_total_tokens, mod_plugnmeet{{/str}}</th>
+                {{#has_ai_usage_audio}}<th class="text-center">{{#str}}ai_billed_audio, mod_plugnmeet{{/str}}</th>{{/has_ai_usage_audio}}
                 <th class="text-center">{{#str}}ai_estimated_cost, mod_plugnmeet{{/str}}</th>
             </tr>
         </thead>
         <tbody>
             {{#ai_usage}}
             <tr>
-                <td>{{role}}</td>
-                <td class="text-center">{{prompt_tokens}}</td>
-                <td class="text-center">{{completion_tokens}}</td>
+                <td>{{role_label}}</td>
                 <td class="text-center">{{total_tokens}}</td>
+                {{#has_ai_usage_audio}}<td class="text-center">{{#has_audio}}{{audio_formatted}}{{/has_audio}}</td>{{/has_ai_usage_audio}}
                 <td class="text-center">{{estimated_cost}}</td>
             </tr>
             {{/ai_usage}}
@@ -481,9 +488,8 @@
         <tfoot class="bg-light font-weight-bold">
             <tr>
                 <td>{{#str}}total{{/str}}</td>
-                <td class="text-center">{{usage_total_prompt_tokens}}</td>
-                <td class="text-center">{{usage_total_completion_tokens}}</td>
                 <td class="text-center">{{usage_total_tokens}}</td>
+                {{#has_ai_usage_audio}}<td class="text-center">{{usage_total_audio_formatted}}</td>{{/has_ai_usage_audio}}
                 <td class="text-center">{{usage_total_estimated_cost}}</td>
             </tr>
         </tfoot>
@@ -510,3 +516,11 @@
     </table>
 </div>
 {{/has_avatar_usage}}
+
+{{#has_avatar_cost}}
+<div class="text-right font-weight-bold mt-2">{{#str}}ai_grand_total, mod_plugnmeet{{/str}}: {{grand_total_estimated_cost}}</div>
+{{/has_avatar_cost}}
+
+{{#has_unpriced_usage}}
+<div class="small text-muted mt-2">{{#str}}ai_cost_by_provider_note, mod_plugnmeet{{/str}}</div>
+{{/has_unpriced_usage}}

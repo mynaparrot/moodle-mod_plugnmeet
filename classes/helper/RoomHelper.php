@@ -247,6 +247,167 @@ class RoomHelper {
     }
 
     /**
+     * Builds the per-role usage rows and totals of an AI session summary.
+     *
+     * A role can be billed per token or per audio duration (live sessions and the
+     * Azure pronunciation examiner). A missing cost means the session ran on the
+     * host's own provider, so it is shown as included rather than as zero.
+     *
+     * @param array $summary Decoded AI agent session summary.
+     * @return array
+     */
+    public static function build_ai_usage(array $summary): array {
+        $labels = [
+            'session' => get_string('ai_usage_role_session', 'mod_plugnmeet'),
+            'delegation' => get_string('ai_usage_role_delegation', 'mod_plugnmeet'),
+            'summary' => get_string('ai_usage_role_summary', 'mod_plugnmeet'),
+            'speech_eval' => get_string('ai_usage_role_speech_eval', 'mod_plugnmeet'),
+            'vision' => get_string('ai_usage_role_vision', 'mod_plugnmeet'),
+        ];
+
+        $rows = [];
+        $prompttokens = 0;
+        $completiontokens = 0;
+        $totaltokens = 0;
+        $audioMillis = 0;
+        $totalcost = 0.0;
+        $hascost = false;
+        $hasunpriced = false;
+
+        foreach ((array)($summary['usage'] ?? []) as $role => $usage) {
+            if (!is_array($usage)) {
+                continue;
+            }
+
+            $breakdown = (array)($usage['breakdown'] ?? []);
+            $rowaudio = (int)($breakdown['audio_millis'] ?? 0) + (int)($breakdown['speech_eval_audio_millis'] ?? 0);
+            $rowhascost = array_key_exists('total_tokens_estimated_cost', $usage);
+            $rowcost = $rowhascost ? (float)$usage['total_tokens_estimated_cost'] : 0.0;
+
+            $rows[] = [
+                'role' => (string)$role,
+                'role_label' => $labels[$role] ?? ucfirst(str_replace('_', ' ', (string)$role)),
+                'prompt_tokens' => (int)($usage['prompt_tokens'] ?? 0),
+                'completion_tokens' => (int)($usage['completion_tokens'] ?? 0),
+                'total_tokens' => (int)($usage['total_tokens'] ?? 0),
+                'has_audio' => $rowaudio > 0,
+                'audio_formatted' => $rowaudio > 0 ? self::format_duration(max(1, intdiv($rowaudio, 1000))) : '',
+                'has_cost' => $rowhascost,
+                'estimated_cost' => $rowhascost
+                    ? number_format($rowcost, 4)
+                    : get_string('ai_cost_included', 'mod_plugnmeet'),
+            ];
+
+            $prompttokens += (int)($usage['prompt_tokens'] ?? 0);
+            $completiontokens += (int)($usage['completion_tokens'] ?? 0);
+            $totaltokens += (int)($usage['total_tokens'] ?? 0);
+            $audioMillis += $rowaudio;
+            if ($rowhascost) {
+                $totalcost += $rowcost;
+                $hascost = true;
+            } else {
+                $hasunpriced = true;
+            }
+        }
+
+        $avatarusage = (array)($summary['avatar_usage'] ?? []);
+        $avatarduration = (int)($avatarusage['duration_sec'] ?? 0);
+        $avatarcost = isset($avatarusage['duration_sec_estimated_cost'])
+            ? (float)$avatarusage['duration_sec_estimated_cost'] : null;
+        if ($avatarduration > 0 && $avatarcost === null) {
+            $hasunpriced = true;
+        }
+
+        $grandcost = $totalcost + ($avatarcost ?? 0.0);
+
+        return [
+            'has_ai_usage' => !empty($rows),
+            'ai_usage' => $rows,
+            'has_ai_usage_audio' => $audioMillis > 0,
+            'usage_total_prompt_tokens' => $prompttokens,
+            'usage_total_completion_tokens' => $completiontokens,
+            'usage_total_tokens' => $totaltokens,
+            'usage_total_audio_formatted' => $audioMillis > 0
+                ? self::format_duration(max(1, intdiv($audioMillis, 1000))) : '',
+            'has_usage_cost' => $hascost,
+            'usage_total_estimated_cost' => $hascost
+                ? number_format($totalcost, 4)
+                : get_string('ai_cost_included', 'mod_plugnmeet'),
+            'has_unpriced_usage' => $hasunpriced,
+            'has_avatar_usage' => $avatarduration > 0,
+            'avatar_duration_sec' => $avatarduration,
+            'avatar_duration_formatted' => self::format_duration($avatarduration),
+            'has_avatar_cost' => $avatarcost !== null,
+            'avatar_estimated_cost' => number_format((float)$avatarcost, 4),
+            'has_grand_total' => $hascost || $avatarcost !== null,
+            'grand_total_estimated_cost' => number_format($grandcost, 4),
+        ];
+    }
+
+    /**
+     * Rebuilds the per-role token rows of an AI agent usage artifact from the
+     * flat breakdown it carries. Costs are not part of it: the artifact stores
+     * one total cost for all roles.
+     *
+     * @param array $breakdown
+     * @return array
+     */
+    public static function build_usage_breakdown_rows(array $breakdown): array {
+        $labels = [
+            'session' => get_string('ai_usage_role_session', 'mod_plugnmeet'),
+            'delegation' => get_string('ai_usage_role_delegation', 'mod_plugnmeet'),
+            'summary' => get_string('ai_usage_role_summary', 'mod_plugnmeet'),
+            'speech_eval' => get_string('ai_usage_role_speech_eval', 'mod_plugnmeet'),
+            'vision' => get_string('ai_usage_role_vision', 'mod_plugnmeet'),
+        ];
+
+        $rows = [];
+        $prompttokens = 0;
+        $completiontokens = 0;
+        $totaltokens = 0;
+        $audioMillis = 0;
+
+        foreach ($labels as $role => $label) {
+            $prompt = (int)($breakdown[$role . '_prompt_tokens'] ?? 0);
+            $completion = (int)($breakdown[$role . '_completion_tokens'] ?? 0);
+            $audio = match ($role) {
+                'session' => (int)($breakdown['audio_millis'] ?? 0),
+                'speech_eval' => (int)($breakdown['speech_eval_audio_millis'] ?? 0),
+                default => 0,
+            };
+
+            if ($prompt === 0 && $completion === 0 && $audio === 0) {
+                continue;
+            }
+
+            $rows[] = [
+                'role_label' => $label,
+                'prompt_tokens' => $prompt,
+                'completion_tokens' => $completion,
+                'total_tokens' => $prompt + $completion,
+                'has_audio' => $audio > 0,
+                'audio_formatted' => $audio > 0 ? self::format_duration(max(1, intdiv($audio, 1000))) : '',
+            ];
+
+            $prompttokens += $prompt;
+            $completiontokens += $completion;
+            $totaltokens += $prompt + $completion;
+            $audioMillis += $audio;
+        }
+
+        return [
+            'rows' => $rows,
+            'has_rows' => !empty($rows),
+            'has_audio' => $audioMillis > 0,
+            'total_prompt_tokens' => $prompttokens,
+            'total_completion_tokens' => $completiontokens,
+            'total_tokens' => $totaltokens,
+            'total_audio_formatted' => $audioMillis > 0
+                ? self::format_duration(max(1, intdiv($audioMillis, 1000))) : '',
+        ];
+    }
+
+    /**
      * Bootstrap badge class for an AI mastery level.
      *
      * @param string $level
