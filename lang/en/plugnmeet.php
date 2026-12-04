@@ -796,6 +796,7 @@ $string['ai_speech_total_evaluations'] = 'Evaluations';
 $string['ai_speech_average_score'] = 'Average pronunciation score';
 $string['ai_speech_overall_verdict'] = 'Overall verdict';
 $string['ai_speech_languages'] = 'Languages';
+$string['ai_speech_focus_issues'] = 'Sounds to practise';
 $string['ai_speech_recurring_issues'] = 'Recurring pronunciation issues';
 $string['ai_speech_attempts'] = 'Pronunciation attempts';
 $string['ai_speech_student'] = 'Student';

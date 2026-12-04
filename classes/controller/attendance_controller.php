@@ -389,6 +389,22 @@ class attendance_controller {
             $text = fn(string $key): string => (string)($summary[$key] ?? '');
             $masterylevel = $text('mastery_level');
 
+            // Compact speech evaluation block; absent for sessions without ASR evaluation.
+            $speech = (array)($summary['speech_evaluation'] ?? []);
+            $rawverdict = (string)($speech['overall_verdict'] ?? '');
+            $focusissues = [];
+            foreach ((array)($speech['recurring_issues'] ?? []) as $issue) {
+                if (count($focusissues) >= 3) {
+                    break;
+                }
+                $segment = trim((string)($issue['segment'] ?? ''));
+                if ($segment === '') {
+                    continue;
+                }
+                $occurrences = (int)($issue['occurrences'] ?? 0);
+                $focusissues[] = $occurrences > 1 ? $segment . ' (×' . $occurrences . ')' : $segment;
+            }
+
             $context = array_merge($context, [
                 'has_ai_summary' => true,
                 'agent_display_name' => $text('agent_display_name') ?: ($aifeatures['agent_display_name'] ?? 'AI Tutor'),
@@ -407,6 +423,13 @@ class attendance_controller {
                 'has_concepts_mastered' => !empty($summary['concepts_mastered']),
                 'has_concepts_practiced' => !empty($summary['concepts_practiced']),
                 'has_struggled_with' => !empty($summary['struggled_with']),
+                'has_speech_evaluation' => !empty($speech),
+                'speech_average_score' => max(0, min(100, (int)($speech['average_pronunciation_score'] ?? 0))),
+                'speech_total_evaluations' => (int)($speech['total_evaluations'] ?? 0),
+                'speech_overall_verdict' => ucfirst(str_replace('_', ' ', $rawverdict)),
+                'speech_verdict_badge_class' => RoomHelper::verdict_badge_class($rawverdict),
+                'has_speech_focus_issues' => !empty($focusissues),
+                'speech_focus_issues' => $focusissues,
                 'has_quiz' => ((int)($summary['quiz_total'] ?? 0) > 0),
                 'quiz_accuracy_percent' => (int)($summary['quiz_accuracy_percent'] ?? 0),
                 'next_session_focus' => $text('next_session_focus'),

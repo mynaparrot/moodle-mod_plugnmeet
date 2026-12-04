@@ -60,6 +60,13 @@
         "concepts_practiced": ["Adding fractions"],
         "has_struggled_with": true,
         "struggled_with": ["Mixed numbers"],
+        "has_speech_evaluation": true,
+        "speech_average_score": 78,
+        "speech_total_evaluations": 12,
+        "speech_overall_verdict": "Acceptable",
+        "speech_verdict_badge_class": "bg-info text-dark",
+        "has_speech_focus_issues": true,
+        "speech_focus_issues": ["th (×4)", "three"],
         "next_session_focus": "Convert mixed numbers to improper fractions.",
         "recommended_warm_up": "Quick review of simplifying fractions.",
         "continuity_enabled": true
@@ -167,6 +174,23 @@
                 {{#struggled_with}}<span class="badge bg-warning text-dark mr-1 mb-1">{{.}}</span>{{/struggled_with}}
             </div>
             {{/has_struggled_with}}
+
+            {{#has_speech_evaluation}}
+            <div class="mb-2">
+                <div class="small font-weight-bold">{{#str}}ai_speech_evaluation, mod_plugnmeet{{/str}}</div>
+                <div class="small">
+                    {{#speech_overall_verdict}}<span class="badge {{speech_verdict_badge_class}} mr-1">{{speech_overall_verdict}}</span>{{/speech_overall_verdict}}
+                    {{#str}}ai_speech_average_score, mod_plugnmeet{{/str}}: <strong>{{speech_average_score}}</strong>/100
+                    &middot; {{speech_total_evaluations}} {{#str}}ai_speech_total_evaluations, mod_plugnmeet{{/str}}
+                </div>
+                {{#has_speech_focus_issues}}
+                <div class="small mt-1">
+                    {{#str}}ai_speech_focus_issues, mod_plugnmeet{{/str}}:
+                    {{#speech_focus_issues}}<span class="badge bg-warning text-dark mr-1 mb-1">{{.}}</span>{{/speech_focus_issues}}
+                </div>
+                {{/has_speech_focus_issues}}
+            </div>
+            {{/has_speech_evaluation}}
 
             {{#next_session_focus}}
             <div class="small mt-2"><strong>{{#str}}ai_next_session_focus, mod_plugnmeet{{/str}}:</strong> {{next_session_focus}}</div>
