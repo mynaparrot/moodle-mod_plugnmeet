@@ -85,7 +85,7 @@ class is_room_active extends external_api {
             }
             $response['status'] = $res->getStatus();
             $response['is_active'] = $res->getIsActive();
-            $response['msg'] = $connect->getResponseError($res, get_string('room_subject', 'mod_plugnmeet'));
+            $response['msg'] = RoomHelper::get_response_error($res, get_string('room_subject', 'mod_plugnmeet'));
         } catch (\Exception $e) {
             $response['msg'] = html_entity_decode(strip_tags($e->getMessage()));
         }

@@ -217,7 +217,7 @@ class create_room extends external_api {
             ];
         }
 
-        return ['status' => $res->getStatus(), 'msg' => $connect->getResponseError($res, get_string('room_subject', 'mod_plugnmeet'))];
+        return ['status' => $res->getStatus(), 'msg' => RoomHelper::get_response_error($res, get_string('room_subject', 'mod_plugnmeet'))];
     }
 
     /**

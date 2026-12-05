@@ -85,7 +85,7 @@ class get_active_room_info extends external_api {
             $res = $pnc->getActiveRoomInfo($plugnmeet->roomid);
 
             $response['status'] = $res->getStatus();
-            $response['msg'] = $pnc->getResponseError($res, get_string('room_subject', 'mod_plugnmeet'));
+            $response['msg'] = RoomHelper::get_response_error($res, get_string('room_subject', 'mod_plugnmeet'));
 
             if ($res->getStatus() && $res->getRoom()) {
                 $room = $res->getRoom();

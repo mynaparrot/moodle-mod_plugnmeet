@@ -97,7 +97,7 @@ class recordings_controller {
         }
 
         if (!$recordinginfores || !$recordinginfores->getStatus()) {
-            return $OUTPUT->notification($pnc->getResponseError($recordinginfores, get_string('recording', 'mod_plugnmeet')), 'error');
+            return $OUTPUT->notification(RoomHelper::get_response_error($recordinginfores, get_string('recording', 'mod_plugnmeet')), 'error');
         }
 
         $info = $recordinginfores->getRecordingInfo();
@@ -106,7 +106,7 @@ class recordings_controller {
 
         $downloadres = $pnc->getRecordingDownloadLink($recordid);
         if (!$downloadres->getStatus()) {
-            return $OUTPUT->notification($pnc->getResponseError($downloadres, get_string('recording', 'mod_plugnmeet')), 'error');
+            return $OUTPUT->notification(RoomHelper::get_response_error($downloadres, get_string('recording', 'mod_plugnmeet')), 'error');
         }
 
         $serverurl = rtrim(get_config('mod_plugnmeet', 'plugnmeet_server_url'), '/');
@@ -179,7 +179,7 @@ class recordings_controller {
         }
 
         if (!$response || !$response->getStatus()) {
-            return $OUTPUT->notification($pnc->getResponseError($response, get_string('recordings', 'mod_plugnmeet')), 'error');
+            return $OUTPUT->notification(RoomHelper::get_response_error($response, get_string('recordings', 'mod_plugnmeet')), 'error');
         }
 
         $result = $response->getResult();
@@ -233,7 +233,7 @@ class recordings_controller {
         $msgtype = notification::NOTIFY_SUCCESS;
 
         if (!$res->getStatus()) {
-            $msg = $pnc->getResponseError($res, get_string('recording', 'mod_plugnmeet'));
+            $msg = RoomHelper::get_response_error($res, get_string('recording', 'mod_plugnmeet'));
             $msgtype = notification::NOTIFY_ERROR;
         }
 

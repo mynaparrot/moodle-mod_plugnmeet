@@ -59,7 +59,7 @@ if (!$fileres->getStatus()) {
     // Redirect to the module view page with error.
     redirect(
         new moodle_url('/mod/plugnmeet/view.php', ['id' => $cm->id]),
-        $connect->getResponseError($fileres->getMsg()),
+        RoomHelper::get_response_error($fileres),
         null,
         notification::NOTIFY_ERROR
     );

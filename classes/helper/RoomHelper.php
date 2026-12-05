@@ -446,6 +446,51 @@ class RoomHelper {
     }
 
     /**
+     * Returns a localized error message for a PlugNmeet API response.
+     *
+     * Prefers the server-provided i18n key (msg_key) when a matching Moodle
+     * string exists, then falls back to the server's own message.
+     *
+     * @param mixed $response
+     * @param string $subject
+     * @param string $default
+     * @return string
+     */
+    public static function get_response_error($response, string $subject = "", string $default = ""): string {
+        if (!$response) {
+            return $default !== "" ? $default : get_string("status_unknown_status", "mod_plugnmeet");
+        }
+
+        if ($response->getStatus()) {
+            return "";
+        }
+
+        if (method_exists($response, "getMsgKey")) {
+            $stringid = self::get_msg_key_string_id($response->getMsgKey());
+            if ($stringid !== null && get_string_manager()->string_exists($stringid, "mod_plugnmeet")) {
+                return get_string($stringid, "mod_plugnmeet", $subject);
+            }
+        }
+
+        return $response->getMsg();
+    }
+
+    /**
+     * Converts a PlugNmeet i18n key into a Moodle string identifier.
+     * e.g. room.errors.room-not-found => msgkey_room_errors_room_not_found
+     *
+     * @param string $msgkey
+     * @return string|null
+     */
+    private static function get_msg_key_string_id(string $msgkey): ?string {
+        if ($msgkey === "") {
+            return null;
+        }
+
+        return preg_replace("/_+/", "_", "msgkey_" . preg_replace("/[^a-z0-9]+/", "_", strtolower($msgkey)));
+    }
+
+    /**
      * Write log by event
      *
      * @param string $objectid

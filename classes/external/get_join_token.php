@@ -140,7 +140,7 @@ class get_join_token extends external_api {
                 RoomHelper::write_log_event($plugnmeet->id, 'get_join_token:isRoomActive', $isactiveres->getMsg());
                 return [
                     'status' => false,
-                    'msg' => $connect->getResponseError($isactiveres, get_string('room_subject', 'mod_plugnmeet')),
+                    'msg' => RoomHelper::get_response_error($isactiveres, get_string('room_subject', 'mod_plugnmeet')),
                 ];
             }
         } catch (\Exception $e) {
@@ -259,7 +259,7 @@ class get_join_token extends external_api {
             ];
         }
 
-        $result = ['status' => $res->getStatus(), 'msg' => $connect->getResponseError($res, get_string('room_subject', 'mod_plugnmeet'))];
+        $result = ['status' => $res->getStatus(), 'msg' => RoomHelper::get_response_error($res, get_string('room_subject', 'mod_plugnmeet'))];
         if ($result['status']) {
             // Generate meeting URL.
             $serverurl = rtrim($config->plugnmeet_server_url, '/');

@@ -110,7 +110,7 @@ class artifacts_controller {
         }
 
         if (!$artifactinfores || !$artifactinfores->getStatus()) {
-            return $OUTPUT->notification($pnc->getResponseError($artifactinfores, get_string('artifact', 'mod_plugnmeet')), 'error');
+            return $OUTPUT->notification(RoomHelper::get_response_error($artifactinfores, get_string('artifact', 'mod_plugnmeet')), 'error');
         }
 
         $info = $artifactinfores->getArtifactInfo();
@@ -609,7 +609,7 @@ class artifacts_controller {
         }
 
         if (!$response || !$response->getStatus()) {
-            return $OUTPUT->notification($pnc->getResponseError($response, get_string('artifacts', 'mod_plugnmeet')), 'error');
+            return $OUTPUT->notification(RoomHelper::get_response_error($response, get_string('artifacts', 'mod_plugnmeet')), 'error');
         }
 
         $result = $response->getResult();
@@ -664,7 +664,7 @@ class artifacts_controller {
             if ($metadata && $metadata->hasFileInfo()) {
                 $res = $pnc->deleteArtifact($artifactid);
                 if (!$res->getStatus()) {
-                    $msg = $pnc->getResponseError($res, get_string('artifact', 'mod_plugnmeet'));
+                    $msg = RoomHelper::get_response_error($res, get_string('artifact', 'mod_plugnmeet'));
                     $msgtype = notification::NOTIFY_ERROR;
                 }
 
@@ -700,7 +700,7 @@ class artifacts_controller {
                     'id' => $this->cm->id,
                     'artifact_id' => $artifactid,
                 ]),
-                $pnc->getResponseError($downloadres, get_string('artifact', 'mod_plugnmeet')),
+                RoomHelper::get_response_error($downloadres, get_string('artifact', 'mod_plugnmeet')),
                 null,
                 notification::NOTIFY_ERROR
             );
