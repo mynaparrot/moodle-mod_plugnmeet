@@ -105,18 +105,27 @@ class fetch_analytics_task extends scheduled_task {
                     );
 
                     $updatedb = false;
-                    if ($res->getStatus() && !empty($res->getResult())) {
-                        $artifacts = $res->getResult()->getArtifactsList();
-                        $artifact = $artifacts[0];
-                        $artifactid = $artifact->getArtifactId();
+                    if ($res->getStatus()) {
+                        $artifacts = $res->getResult() ? $res->getResult()->getArtifactsList() : [];
 
-                        if ($artifactid) {
-                            mtrace("Processing analytics for session: {$session->sid} (Artifact: {$artifactid})");
+                        if (count($artifacts) > 0) {
+                            $artifactid = $artifacts[0]->getArtifactId();
 
-                            // Update completion using the artifact.
-                            $updatedb = CompletionHelper::update_completion_for_room($instance, $artifactid);
+                            if ($artifactid) {
+                                mtrace("Processing analytics for session: {$session->sid} (Artifact: {$artifactid})");
+
+                                // Update completion using the artifact.
+                                $updatedb = CompletionHelper::update_completion_for_room($instance, $artifactid);
+                            }
+                        } else {
+                            // An empty list is a valid response: no analytics were produced.
+                            $updatedb = true;
+                            $msg = "No analytics found for session: {$session->sid}";
+                            mtrace($msg);
+                            RoomHelper::write_log_event($session->sid, "NOT_FOUND", $msg);
                         }
                     } else if ($res->getStatusCode() === StatusCode::NOT_FOUND) {
+                        // Backward compatibility with older servers that returned 404 for an empty list.
                         $updatedb = true;
                         $msg = "No analytics found for session: {$session->sid}";
                         mtrace($msg);

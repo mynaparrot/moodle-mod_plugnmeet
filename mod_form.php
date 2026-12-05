@@ -133,7 +133,6 @@ class mod_plugnmeet_mod_form extends moodleform_mod {
         $mform->setExpanded('insights_features_header', false);
         $this->add_insights_features();
 
-
         // AI Tutor & Agent Features
         if ($enableaiagent) {
             $mform->addElement('header', 'ai_agent_features_header', get_string('ai_agent_features_header', 'mod_plugnmeet'));
@@ -619,7 +618,12 @@ class mod_plugnmeet_mod_form extends moodleform_mod {
             'insights_ai_meeting_summarization_prompt',
             'mod_plugnmeet'
         );
-        $mform->disabledIf('meta[insights_features][ai_features][meeting_summarization_features][summarization_prompt]', 'meta[insights_features][ai_features][meeting_summarization_features][is_allow]', 'eq', 0);
+        $mform->disabledIf(
+            'meta[insights_features][ai_features][meeting_summarization_features][summarization_prompt]',
+            'meta[insights_features][ai_features][meeting_summarization_features][is_allow]',
+            'eq',
+            0
+        );
         $mform->disabledIf('meta[insights_features][ai_features][meeting_summarization_features][summarization_prompt]', 'meta[insights_features][ai_features][is_allow]', 'eq', 0);
         $mform->disabledIf('meta[insights_features][ai_features][meeting_summarization_features][summarization_prompt]', 'meta[insights_features][is_allow]', 'eq', 0);
     }
@@ -697,9 +701,14 @@ class mod_plugnmeet_mod_form extends moodleform_mod {
         $mform->hideIf('ai_allowed_participants_actions', 'allow_guest', 'checked');
 
         $presets = [
-            'stem_whiteboard' => 'You are an encouraging STEM tutor working on a shared whiteboard. Ask one question at a time, work through the steps on the whiteboard and let the student explain each step before moving on.',
-            'language_coach' => 'You are a patient language coach. Speak mostly in the target language, correct mistakes by repeating the sentence correctly and end every turn with a question that keeps the student talking.',
-            'exam_prep' => 'You are an exam preparation coach. Run short question and answer drills on the lesson topic, explain every wrong answer and keep a running score the student can see.',
+            'stem_whiteboard' => 'You are an encouraging STEM tutor working on a shared whiteboard. ' .
+                'Ask one question at a time, work through the steps on the whiteboard and let the student ' .
+                'explain each step before moving on.',
+            'language_coach' => 'You are a patient language coach. Speak mostly in the target language, ' .
+                'correct mistakes by repeating the sentence correctly and end every turn with a question ' .
+                'that keeps the student talking.',
+            'exam_prep' => 'You are an exam preparation coach. Run short question and answer drills on ' .
+                'the lesson topic, explain every wrong answer and keep a running score the student can see.',
         ];
         $mform->addElement('select', 'meta[preset_template]', get_string('ai_preset_template', 'mod_plugnmeet'), [
             'custom' => get_string('ai_preset_custom', 'mod_plugnmeet'),

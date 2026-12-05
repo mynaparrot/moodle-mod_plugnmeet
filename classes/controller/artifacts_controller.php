@@ -613,7 +613,7 @@ class artifacts_controller {
         }
 
         $result = $response->getResult();
-        if (!$result || empty($result->getArtifactsList())) {
+        if (!$result || count($result->getArtifactsList()) === 0) {
             return $OUTPUT->notification(get_string('no_artifacts', 'mod_plugnmeet'), 'info');
         }
 

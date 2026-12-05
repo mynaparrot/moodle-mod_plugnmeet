@@ -183,7 +183,7 @@ class recordings_controller {
         }
 
         $result = $response->getResult();
-        if (!$result || empty($result->getRecordingsList())) {
+        if (!$result || count($result->getRecordingsList()) === 0) {
              return $OUTPUT->notification(get_string('no_recordings', 'mod_plugnmeet'), 'info');
         }
 

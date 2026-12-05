@@ -188,8 +188,10 @@ class KnowledgeSources {
         if ($host === '' || filter_var($host, FILTER_VALIDATE_IP)) {
             return false;
         }
-        if (!str_contains($host, '.') || $host === 'localhost' || str_ends_with($host, '.local')
-                || str_ends_with($host, '.internal')) {
+        if (
+            !str_contains($host, '.') || $host === 'localhost' || str_ends_with($host, '.local')
+            || str_ends_with($host, '.internal')
+        ) {
             return false;
         }
 

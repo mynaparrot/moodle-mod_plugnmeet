@@ -93,6 +93,7 @@ class get_active_rooms_report extends external_api {
             return $response;
         }
 
+        $response['status'] = true;
         $rooms = $res->getRooms();
         $response['summary']['total_rooms'] = count($rooms);
         $allprocessedrooms = [];

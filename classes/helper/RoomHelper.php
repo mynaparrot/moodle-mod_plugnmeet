@@ -269,7 +269,7 @@ class RoomHelper {
         $prompttokens = 0;
         $completiontokens = 0;
         $totaltokens = 0;
-        $audioMillis = 0;
+        $audiomillis = 0;
         $totalcost = 0.0;
         $hascost = false;
         $hasunpriced = false;
@@ -301,7 +301,7 @@ class RoomHelper {
             $prompttokens += (int)($usage['prompt_tokens'] ?? 0);
             $completiontokens += (int)($usage['completion_tokens'] ?? 0);
             $totaltokens += (int)($usage['total_tokens'] ?? 0);
-            $audioMillis += $rowaudio;
+            $audiomillis += $rowaudio;
             if ($rowhascost) {
                 $totalcost += $rowcost;
                 $hascost = true;
@@ -323,12 +323,12 @@ class RoomHelper {
         return [
             'has_ai_usage' => !empty($rows),
             'ai_usage' => $rows,
-            'has_ai_usage_audio' => $audioMillis > 0,
+            'has_ai_usage_audio' => $audiomillis > 0,
             'usage_total_prompt_tokens' => $prompttokens,
             'usage_total_completion_tokens' => $completiontokens,
             'usage_total_tokens' => $totaltokens,
-            'usage_total_audio_formatted' => $audioMillis > 0
-                ? self::format_duration(max(1, intdiv($audioMillis, 1000))) : '',
+            'usage_total_audio_formatted' => $audiomillis > 0
+                ? self::format_duration(max(1, intdiv($audiomillis, 1000))) : '',
             'has_usage_cost' => $hascost,
             'usage_total_estimated_cost' => $hascost
                 ? number_format($totalcost, 4)
@@ -365,7 +365,7 @@ class RoomHelper {
         $prompttokens = 0;
         $completiontokens = 0;
         $totaltokens = 0;
-        $audioMillis = 0;
+        $audiomillis = 0;
 
         foreach ($labels as $role => $label) {
             $prompt = (int)($breakdown[$role . '_prompt_tokens'] ?? 0);
@@ -392,18 +392,18 @@ class RoomHelper {
             $prompttokens += $prompt;
             $completiontokens += $completion;
             $totaltokens += $prompt + $completion;
-            $audioMillis += $audio;
+            $audiomillis += $audio;
         }
 
         return [
             'rows' => $rows,
             'has_rows' => !empty($rows),
-            'has_audio' => $audioMillis > 0,
+            'has_audio' => $audiomillis > 0,
             'total_prompt_tokens' => $prompttokens,
             'total_completion_tokens' => $completiontokens,
             'total_tokens' => $totaltokens,
-            'total_audio_formatted' => $audioMillis > 0
-                ? self::format_duration(max(1, intdiv($audioMillis, 1000))) : '',
+            'total_audio_formatted' => $audiomillis > 0
+                ? self::format_duration(max(1, intdiv($audiomillis, 1000))) : '',
         ];
     }
 
