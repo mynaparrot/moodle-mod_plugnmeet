@@ -457,12 +457,14 @@ class create_room extends external_api {
                 $avatar['provider'] = $avatarprovider;
             }
 
-            // The avatar/face ID always comes from the site BYOK settings.
-            if (!empty($config->ai_avatar_custom_enabled)) {
-                $avatarid = \core_text::substr(trim((string)($config->ai_avatar_id ?? '')), 0, 256);
-                if ($avatarid !== '') {
-                    $avatar['avatar_id'] = $avatarid;
-                }
+            // The activity may pick its own face, otherwise the site default is used when configured.
+            $avatarid = trim((string)($ai['avatar']['avatar_id'] ?? ''));
+            if ($avatarid === '' && !empty($config->ai_avatar_custom_enabled)) {
+                $avatarid = trim((string)($config->ai_avatar_id ?? ''));
+            }
+            $avatarid = \core_text::substr($avatarid, 0, 256);
+            if ($avatarid !== '') {
+                $avatar['avatar_id'] = $avatarid;
             }
 
             if (!empty($config->ai_avatar_custom_enabled) && trim((string)($config->ai_avatar_api_key ?? '')) !== '') {

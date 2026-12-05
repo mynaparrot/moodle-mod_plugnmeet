@@ -701,13 +701,6 @@ class mod_plugnmeet_mod_form extends moodleform_mod {
             'language_coach' => 'You are a patient language coach. Speak mostly in the target language, correct mistakes by repeating the sentence correctly and end every turn with a question that keeps the student talking.',
             'exam_prep' => 'You are an exam preparation coach. Run short question and answer drills on the lesson topic, explain every wrong answer and keep a running score the student can see.',
         ];
-        if (!empty($config->ai_avatar_enabled_global)) {
-            $avatarenabled = "{$prefix}[avatar][is_enabled]";
-            $mform->addElement('advcheckbox', $avatarenabled, get_string('ai_avatar_enabled', 'mod_plugnmeet'));
-            $mform->setDefault($avatarenabled, 0);
-            $mform->addHelpButton($avatarenabled, 'ai_avatar_enabled', 'mod_plugnmeet');
-        }
-
         $mform->addElement('select', 'meta[preset_template]', get_string('ai_preset_template', 'mod_plugnmeet'), [
             'custom' => get_string('ai_preset_custom', 'mod_plugnmeet'),
             'stem_whiteboard' => get_string('ai_preset_stem_whiteboard', 'mod_plugnmeet'),
@@ -760,7 +753,30 @@ class mod_plugnmeet_mod_form extends moodleform_mod {
         $mform->setDefault($maxminutes, $this->get_default_session_minutes($config));
         $mform->addHelpButton($maxminutes, 'ai_max_session_minutes', 'mod_plugnmeet');
 
+        if (!empty($config->ai_avatar_enabled_global)) {
+            $mform->addElement('html', html_writer::empty_tag('hr', ['class' => 'my-4']));
+            $mform->addElement(
+                'static',
+                'ai_avatar_heading',
+                get_string('ai_avatar_section', 'mod_plugnmeet'),
+                html_writer::div(get_string('ai_avatar_section_desc', 'mod_plugnmeet'), 'text-muted')
+            );
+
+            $avatarenabled = "{$prefix}[avatar][is_enabled]";
+            $mform->addElement('advcheckbox', $avatarenabled, get_string('ai_avatar_enabled', 'mod_plugnmeet'));
+            $mform->setDefault($avatarenabled, 0);
+            $mform->addHelpButton($avatarenabled, 'ai_avatar_enabled', 'mod_plugnmeet');
+
+            $avatarid = "{$prefix}[avatar][avatar_id]";
+            $mform->addElement('text', $avatarid, get_string('ai_avatar_activity_id', 'mod_plugnmeet'), ['maxlength' => 256, 'size' => 40]);
+            $mform->setType($avatarid, PARAM_TEXT);
+            $mform->setDefault($avatarid, '');
+            $mform->addHelpButton($avatarid, 'ai_avatar_activity_id', 'mod_plugnmeet');
+            $mform->hideIf($avatarid, $avatarenabled, 'eq', 0);
+        }
+
         if (!empty($config->ai_allow_web_fetch_global ?? 1)) {
+            $mform->addElement('html', html_writer::empty_tag('hr', ['class' => 'my-4']));
             $mform->addElement(
                 'static',
                 'ai_knowledge_sources_heading',
@@ -1057,6 +1073,10 @@ class mod_plugnmeet_mod_form extends moodleform_mod {
             $maxminutes = (int)($ai['max_session_minutes'] ?? 0);
             if ($maxminutes < 1 || $maxminutes > $maxminuteslimit) {
                 $errors["{$aipath}[max_session_minutes]"] = get_string('error_ai_max_session_minutes', 'mod_plugnmeet', $maxminuteslimit);
+            }
+
+            if (!empty($ai['avatar']['is_enabled']) && core_text::strlen(trim($ai['avatar']['avatar_id'] ?? '')) > 256) {
+                $errors["{$aipath}[avatar][avatar_id]"] = get_string('error_ai_avatar_activity_id', 'mod_plugnmeet');
             }
 
             $rules = (array)($ai['activity_rules'] ?? []);
