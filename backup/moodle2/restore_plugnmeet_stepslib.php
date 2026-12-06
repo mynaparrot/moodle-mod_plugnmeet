@@ -166,6 +166,8 @@ class restore_plugnmeet_activity_structure_step extends restore_activity_structu
         global $DB, $CFG;
         // Add files.
         $this->add_related_files('mod_plugnmeet', 'intro', 'plugnmeet');
+        $this->add_related_files('mod_plugnmeet', 'preload_file', 'plugnmeet');
+        $this->add_related_files('mod_plugnmeet', 'knowledge_file', 'plugnmeet');
 
         // Recreate calendar events.
         $plugnmeetid = $this->get_new_parentid('plugnmeet');

@@ -21,27 +21,39 @@
     {
         "can_download": true,
         "download_url": "http://example.com/download",
-        "is_analytics": true,
-        "can_download_analytics": true,
+        "is_analytics": false,
+        "can_download_analytics": false,
+        "can_download_ai_summary_excel": false,
         "download_excel_url": "http://example.com/excel",
         "download_json_url": "http://example.com/json",
-        "is_meeting_summary": false,
-        "meeting_summary_content": "",
+        "is_meeting_summary": true,
+        "meeting_summary_content": "<p>Meeting summary</p>",
+        "is_ai_session_summary": false,
         "can_delete": true,
         "delete_url": "http://example.com/delete",
         "back_url": "http://example.com/back",
         "details": [
             {"label": "Artifact ID", "value": "artifact123"},
-            {"label": "Type", "value": "Meeting Analytics"}
+            {"label": "Type", "value": "AI agent session summary"}
         ],
-        "room_details": [
-            {"label": "Room Duration", "value": "01:30:00"}
+        "has_usage_breakdown": true,
+        "usage_breakdown_has_audio": true,
+        "usage_breakdown": [
+            {
+                "role_label": "Pronunciation assessment",
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 0,
+                "has_audio": true,
+                "audio_formatted": "4m 12s"
+            }
         ],
-        "has_users": true,
-        "user_headers": ["Name", "Duration"],
-        "user_rows": [
-            [{"value": "John Doe"}, {"value": "01:20:00"}]
-        ]
+        "usage_breakdown_total_prompt_tokens": 0,
+        "usage_breakdown_total_completion_tokens": 0,
+        "usage_breakdown_total_tokens": 0,
+        "usage_breakdown_total_audio_formatted": "4m 12s",
+        "has_usage_billing_note": false,
+        "ai_summary_notice": ""
     }
 }}
 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -54,6 +66,9 @@
             <a href="{{download_excel_url}}" class="btn btn-success">{{#str}}download_excel_report, mod_plugnmeet{{/str}}</a>
             <a href="{{download_json_url}}" class="btn btn-info">{{#str}}download_raw_json, mod_plugnmeet{{/str}}</a>
         {{/can_download_analytics}}
+        {{#can_download_ai_summary_excel}}
+            <a href="{{download_excel_url}}" class="btn btn-success">{{#str}}download_excel_report, mod_plugnmeet{{/str}}</a>
+        {{/can_download_ai_summary_excel}}
         {{#can_delete}}
             <a href="{{delete_url}}" class="btn btn-danger" onclick="return confirm('{{#str}}delete_confirm, mod_plugnmeet{{/str}}');">{{#str}}delete, mod_plugnmeet{{/str}}</a>
         {{/can_delete}}
@@ -70,6 +85,51 @@
     {{/details}}
 </table>
 
+{{#has_usage_breakdown}}
+<h5 class="mt-4">{{#str}}ai_usage_breakdown, mod_plugnmeet{{/str}}</h5>
+<div class="table-responsive mb-6">
+    <table class="generaltable">
+        <thead>
+            <tr>
+                <th>{{#str}}ai_role, mod_plugnmeet{{/str}}</th>
+                <th class="text-center">{{#str}}ai_prompt_tokens, mod_plugnmeet{{/str}}</th>
+                <th class="text-center">{{#str}}ai_completion_tokens, mod_plugnmeet{{/str}}</th>
+                <th class="text-center">{{#str}}ai_total_tokens, mod_plugnmeet{{/str}}</th>
+                {{#usage_breakdown_has_audio}}<th class="text-center">{{#str}}ai_billed_audio, mod_plugnmeet{{/str}}</th>{{/usage_breakdown_has_audio}}
+            </tr>
+        </thead>
+        <tbody>
+            {{#usage_breakdown}}
+            <tr>
+                <td>{{role_label}}</td>
+                <td class="text-center">{{prompt_tokens}}</td>
+                <td class="text-center">{{completion_tokens}}</td>
+                <td class="text-center">{{total_tokens}}</td>
+                {{#usage_breakdown_has_audio}}<td class="text-center">{{#has_audio}}{{audio_formatted}}{{/has_audio}}</td>{{/usage_breakdown_has_audio}}
+            </tr>
+            {{/usage_breakdown}}
+        </tbody>
+        <tfoot class="bg-light font-weight-bold">
+            <tr>
+                <td>{{#str}}total{{/str}}</td>
+                <td class="text-center">{{usage_breakdown_total_prompt_tokens}}</td>
+                <td class="text-center">{{usage_breakdown_total_completion_tokens}}</td>
+                <td class="text-center">{{usage_breakdown_total_tokens}}</td>
+                {{#usage_breakdown_has_audio}}<td class="text-center">{{usage_breakdown_total_audio_formatted}}</td>{{/usage_breakdown_has_audio}}
+            </tr>
+        </tfoot>
+    </table>
+</div>
+{{/has_usage_breakdown}}
+
+{{#has_usage_billing_note}}
+<div class="small text-muted mb-6">{{#str}}ai_cost_by_provider_note, mod_plugnmeet{{/str}}</div>
+{{/has_usage_billing_note}}
+
+{{#ai_summary_notice}}
+<div class="mt-4">{{{ai_summary_notice}}}</div>
+{{/ai_summary_notice}}
+
 {{#is_meeting_summary}}
     <h5 class="mt-4">{{#str}}meeting_summary, mod_plugnmeet{{/str}}</h5>
     <div class="meeting-summary-content mt-4">
@@ -78,37 +138,9 @@
 {{/is_meeting_summary}}
 
 {{#is_analytics}}
-    <h5 class="mt-4">{{#str}}room_summary, mod_plugnmeet{{/str}}</h5>
-    <table class="generaltable mt-3">
-        {{#room_details}}
-        <tr>
-            <td><strong>{{label}}</strong></td>
-            <td>{{{value}}}</td>
-        </tr>
-        {{/room_details}}
-    </table>
-
-    {{#has_users}}
-        <h5 class="mt-4">{{#str}}users_summary, mod_plugnmeet{{/str}}</h5>
-        <div class="table-responsive mt-3">
-            <table class="generaltable">
-                <thead>
-                    <tr>
-                        {{#user_headers}}
-                        <th>{{.}}</th>
-                        {{/user_headers}}
-                    </tr>
-                </thead>
-                <tbody>
-                    {{#user_rows}}
-                    <tr>
-                        {{#.}}
-                        <td>{{{value}}}</td>
-                        {{/.}}
-                    </tr>
-                    {{/user_rows}}
-                </tbody>
-            </table>
-        </div>
-    {{/has_users}}
+    {{> mod_plugnmeet/artifact_analytics }}
 {{/is_analytics}}
+
+{{#is_ai_session_summary}}
+    {{> mod_plugnmeet/artifact_ai_session_summary }}
+{{/is_ai_session_summary}}

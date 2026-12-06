@@ -24,6 +24,7 @@ use Mynaparrot\PlugnmeetProto\CreatePollOptions;
 use Mynaparrot\PlugnmeetProto\CreatePollReq;
 use mod_plugnmeet\helper\plugNmeetConnect;
 use mod_plugnmeet\helper\QuizPollHelper;
+use mod_plugnmeet\helper\RoomHelper;
 use qtype_multichoice_single_question;
 use qtype_truefalse_question;
 
@@ -247,7 +248,7 @@ class create_poll extends external_api {
 
         return [
             'status' => $res->getStatus(),
-            'msg' => $res->getMsg(),
+            'msg' => RoomHelper::get_response_error($res),
             'poll_id' => $res->getPollId(),
         ];
     }

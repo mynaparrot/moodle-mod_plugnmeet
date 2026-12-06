@@ -42,6 +42,10 @@ class ChatMeta extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>optional string deleted_by = 6;</code>
      */
     protected $deleted_by = null;
+    /**
+     * Generated from protobuf field <code>bool is_ai_generated = 7;</code>
+     */
+    protected $is_ai_generated = false;
 
     /**
      * Constructor.
@@ -57,6 +61,7 @@ class ChatMeta extends \Google\Protobuf\Internal\Message
      *     @type bool $is_deleted
      *     @type string $deleted_by
      *           absent = self, set = admin userId
+     *     @type bool $is_ai_generated
      * }
      */
     public function __construct($data = NULL) {
@@ -249,6 +254,27 @@ class ChatMeta extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkString($var, true);
         $this->deleted_by = $var;
+
+        return $this;
+    }
+
+    /**
+     * Generated from protobuf field <code>bool is_ai_generated = 7;</code>
+     * @return bool
+     */
+    public function getIsAiGenerated()
+    {
+        return $this->is_ai_generated;
+    }
+
+    /**
+     * Generated from protobuf field <code>bool is_ai_generated = 7;</code>
+     * @param bool $var
+     * @return $this
+     */
+    public function setIsAiGenerated(bool $var)
+    {
+        $this->is_ai_generated = $var;
 
         return $this;
     }

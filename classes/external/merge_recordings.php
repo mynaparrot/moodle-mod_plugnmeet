@@ -30,6 +30,7 @@ use external_api;
 use external_function_parameters;
 use external_value;
 use mod_plugnmeet\helper\plugNmeetConnect;
+use mod_plugnmeet\helper\RoomHelper;
 use Mynaparrot\PlugnmeetProto\MergeRecordingsByIds;
 use Mynaparrot\PlugnmeetProto\MergeRecordingsReq;
 use context_module;
@@ -85,7 +86,7 @@ class merge_recordings extends external_api {
         if (!$res->getStatus()) {
             return [
                 'status' => false,
-                'error' => $pnc->getResponseError($res, get_string('recording', 'mod_plugnmeet')),
+                'error' => RoomHelper::get_response_error($res, get_string('recording', 'mod_plugnmeet')),
             ];
         }
 

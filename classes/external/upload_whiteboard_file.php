@@ -21,6 +21,7 @@ use external_function_parameters;
 use external_single_structure;
 use external_value;
 use mod_plugnmeet\helper\plugNmeetConnect;
+use mod_plugnmeet\helper\RoomHelper;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -108,7 +109,7 @@ class upload_whiteboard_file extends external_api {
 
         return [
             'status' => $res->getStatus(),
-            'msg' => $res->getMsg(), // use direct message here
+            'msg' => RoomHelper::get_response_error($res),
         ];
     }
 
