@@ -32,8 +32,8 @@ use Mynaparrot\PlugnmeetProto\ActiveRoomWithParticipant;
 use Mynaparrot\PlugnmeetProto\RoomMetadata;
 use Livekit\TrackSource;
 use moodle_url;
-use cache; // Added for caching.
-use mod_plugnmeet\helper\plugNmeetConnect; // Added for plugNmeetConnect.
+use cache;
+use mod_plugnmeet\helper\plugNmeetConnect;
 
 defined('MOODLE_INTERNAL') || die();
 
