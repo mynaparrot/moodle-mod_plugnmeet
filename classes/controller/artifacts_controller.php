@@ -524,15 +524,17 @@ class artifacts_controller {
         foreach (['what_was_covered', 'open_questions_or_loops', 'unfinished_subtopics', 'next_step_success_criteria'] as $key) {
             $normalized[$key] = $stringlist($continuation[$key] ?? []);
         }
-        foreach ([
-            'last_completed_activity',
-            'active_activity_at_stop',
-            'exact_stopping_point',
-            'next_session_focus',
-            'recommended_warm_up',
-            'next_concrete_action',
-            'previous_session_context_prompt',
-        ] as $key) {
+        foreach (
+            [
+                'last_completed_activity',
+                'active_activity_at_stop',
+                'exact_stopping_point',
+                'next_session_focus',
+                'recommended_warm_up',
+                'next_concrete_action',
+                'previous_session_context_prompt',
+            ] as $key
+        ) {
             $normalized[$key] = $stringvalue($continuation[$key] ?? '');
         }
 
@@ -568,22 +570,26 @@ class artifacts_controller {
                 'success_criteria' => $stringvalue($step['success_criteria'] ?? ''),
             ];
             // Drop empty unordered steps so they do not render as "0." headings.
-            if ($entry['order'] === 0
-                    && $entry['objective'] . $entry['activity'] . $entry['success_criteria'] === '') {
+            if (
+                $entry['order'] === 0
+                && $entry['objective'] . $entry['activity'] . $entry['success_criteria'] === ''
+            ) {
                 continue;
             }
             $plan[] = $entry;
         }
         $normalized['next_session_plan'] = array_values($plan);
 
-        foreach ([
-            'what_was_covered',
-            'completed_activities',
-            'open_questions_or_loops',
-            'unfinished_subtopics',
-            'next_step_success_criteria',
-            'next_session_plan',
-        ] as $key) {
+        foreach (
+            [
+                'what_was_covered',
+                'completed_activities',
+                'open_questions_or_loops',
+                'unfinished_subtopics',
+                'next_step_success_criteria',
+                'next_session_plan',
+            ] as $key
+        ) {
             $normalized['has_' . $key] = !empty($normalized[$key]);
         }
 
