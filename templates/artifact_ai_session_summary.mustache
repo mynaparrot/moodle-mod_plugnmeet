@@ -52,10 +52,42 @@
         "has_vocabulary_or_key_terms": true,
         "vocabulary_or_key_terms": ["numerator", "denominator"],
         "has_continuation": true,
-        "next_session_focus": "Convert mixed numbers to improper fractions.",
-        "recommended_warm_up": "Quick review of simplifying fractions.",
+        "has_what_was_covered": true,
+        "what_was_covered": ["Equivalent fractions", "Simplifying fractions"],
+        "has_completed_activities": true,
+        "completed_activities": [
+            {
+                "title": "Fraction wall walkthrough",
+                "surface": "whiteboard",
+                "what_agent_did": "Drew a fraction wall and labelled each row.",
+                "what_participant_did": "Matched pairs of equivalent fractions.",
+                "outcome": "Completed with two mistakes."
+            }
+        ],
+        "has_stopping_point": true,
+        "last_completed_activity": "Fraction wall walkthrough",
+        "active_activity_at_stop": "Mixed number conversion exercise",
+        "exact_stopping_point": "Student reached question 3 of 6.",
+        "has_open_loops": true,
+        "has_open_questions_or_loops": true,
+        "open_questions_or_loops": ["Why does multiplying both parts keep the value?"],
         "has_unfinished_subtopics": true,
         "unfinished_subtopics": ["Mixed number addition"],
+        "has_next_session": true,
+        "next_session_focus": "Convert mixed numbers to improper fractions.",
+        "recommended_warm_up": "Quick review of simplifying fractions.",
+        "next_concrete_action": "Solve three mixed number conversions on the whiteboard.",
+        "has_next_step_success_criteria": true,
+        "next_step_success_criteria": ["Converts five of six items correctly"],
+        "has_next_session_plan": true,
+        "next_session_plan": [
+            {
+                "order": 1,
+                "objective": "Recall equivalent fractions",
+                "activity": "Two minute warm-up quiz",
+                "success_criteria": "Four of five correct"
+            }
+        ],
         "previous_session_context_prompt": "Previously covered equivalent fractions.",
         "continuity_enabled": true,
         "has_quiz": true,
@@ -237,18 +269,102 @@
         {{#has_continuation}}
         <div class="border-top pt-3 mt-3">
             <h6>{{#str}}ai_next_session_title, mod_plugnmeet{{/str}}</h6>
-            {{#next_session_focus}}
-            <div class="small"><strong>{{#str}}ai_next_session_focus, mod_plugnmeet{{/str}}:</strong> {{next_session_focus}}</div>
-            {{/next_session_focus}}
-            {{#recommended_warm_up}}
-            <div class="small mt-1"><strong>{{#str}}ai_recommended_warm_up, mod_plugnmeet{{/str}}:</strong> {{recommended_warm_up}}</div>
-            {{/recommended_warm_up}}
-            {{#has_unfinished_subtopics}}
-            <div class="mt-2">
-                <div class="small font-weight-bold">{{#str}}ai_unfinished_subtopics, mod_plugnmeet{{/str}}</div>
-                {{#unfinished_subtopics}}<span class="badge bg-warning text-dark mr-1 mb-1">{{.}}</span>{{/unfinished_subtopics}}
+
+            {{#has_what_was_covered}}
+            <div class="mb-2">
+                <div class="small font-weight-bold">{{#str}}ai_what_was_covered, mod_plugnmeet{{/str}}</div>
+                {{#what_was_covered}}<span class="badge bg-secondary text-white mr-1 mb-1">{{.}}</span>{{/what_was_covered}}
             </div>
-            {{/has_unfinished_subtopics}}
+            {{/has_what_was_covered}}
+
+            {{#has_completed_activities}}
+            <div class="mb-3">
+                <div class="small font-weight-bold mb-1">{{#str}}ai_completed_activities, mod_plugnmeet{{/str}}</div>
+                {{#completed_activities}}
+                <div class="border rounded p-2 mb-2">
+                    <div class="small font-weight-bold">{{title}}</div>
+                    {{#surface}}
+                    <div class="small text-muted">{{#str}}ai_activity_surface, mod_plugnmeet{{/str}}: {{surface}}</div>
+                    {{/surface}}
+                    {{#what_agent_did}}
+                    <div class="small"><strong>{{#str}}ai_what_agent_did, mod_plugnmeet{{/str}}:</strong> {{what_agent_did}}</div>
+                    {{/what_agent_did}}
+                    {{#what_participant_did}}
+                    <div class="small"><strong>{{#str}}ai_what_participant_did, mod_plugnmeet{{/str}}:</strong> {{what_participant_did}}</div>
+                    {{/what_participant_did}}
+                    {{#outcome}}
+                    <div class="small"><strong>{{#str}}ai_activity_outcome, mod_plugnmeet{{/str}}:</strong> {{outcome}}</div>
+                    {{/outcome}}
+                </div>
+                {{/completed_activities}}
+            </div>
+            {{/has_completed_activities}}
+
+            {{#has_stopping_point}}
+            <div class="mb-2">
+                <div class="small font-weight-bold">{{#str}}ai_where_stopped, mod_plugnmeet{{/str}}</div>
+                {{#last_completed_activity}}
+                <div class="small"><strong>{{#str}}ai_last_completed_activity, mod_plugnmeet{{/str}}:</strong> {{last_completed_activity}}</div>
+                {{/last_completed_activity}}
+                {{#active_activity_at_stop}}
+                <div class="small mt-1"><strong>{{#str}}ai_active_activity_at_stop, mod_plugnmeet{{/str}}:</strong> {{active_activity_at_stop}}</div>
+                {{/active_activity_at_stop}}
+                {{#exact_stopping_point}}
+                <div class="small mt-1"><strong>{{#str}}ai_exact_stopping_point, mod_plugnmeet{{/str}}:</strong> {{exact_stopping_point}}</div>
+                {{/exact_stopping_point}}
+            </div>
+            {{/has_stopping_point}}
+
+            {{#has_open_loops}}
+            <div class="mb-2">
+                <div class="small font-weight-bold">{{#str}}ai_open_loops, mod_plugnmeet{{/str}}</div>
+                {{#has_open_questions_or_loops}}
+                <div class="small">{{#str}}ai_open_questions, mod_plugnmeet{{/str}}</div>
+                <ul class="small mb-1 pl-3">{{#open_questions_or_loops}}<li>{{.}}</li>{{/open_questions_or_loops}}</ul>
+                {{/has_open_questions_or_loops}}
+                {{#has_unfinished_subtopics}}
+                <div class="small">{{#str}}ai_unfinished_subtopics, mod_plugnmeet{{/str}}</div>
+                {{#unfinished_subtopics}}<span class="badge bg-warning text-dark mr-1 mb-1">{{.}}</span>{{/unfinished_subtopics}}
+                {{/has_unfinished_subtopics}}
+            </div>
+            {{/has_open_loops}}
+
+            {{#has_next_session}}
+            <div class="mb-2">
+                {{#next_session_focus}}
+                <div class="small"><strong>{{#str}}ai_next_session_focus, mod_plugnmeet{{/str}}:</strong> {{next_session_focus}}</div>
+                {{/next_session_focus}}
+                {{#recommended_warm_up}}
+                <div class="small mt-1"><strong>{{#str}}ai_recommended_warm_up, mod_plugnmeet{{/str}}:</strong> {{recommended_warm_up}}</div>
+                {{/recommended_warm_up}}
+                {{#next_concrete_action}}
+                <div class="small mt-1"><strong>{{#str}}ai_next_concrete_action, mod_plugnmeet{{/str}}:</strong> {{next_concrete_action}}</div>
+                {{/next_concrete_action}}
+                {{#has_next_step_success_criteria}}
+                <div class="mt-2">
+                    <div class="small font-weight-bold">{{#str}}ai_success_criteria, mod_plugnmeet{{/str}}</div>
+                    {{#next_step_success_criteria}}<span class="badge bg-info text-dark mr-1 mb-1">{{.}}</span>{{/next_step_success_criteria}}
+                </div>
+                {{/has_next_step_success_criteria}}
+                {{#has_next_session_plan}}
+                <div class="mt-2">
+                    <div class="small font-weight-bold mb-1">{{#str}}ai_next_session_plan, mod_plugnmeet{{/str}}</div>
+                    {{#next_session_plan}}
+                    <div class="border rounded p-2 mb-2">
+                        <div class="small font-weight-bold">{{order}}. {{objective}}</div>
+                        {{#activity}}
+                        <div class="small text-muted">{{activity}}</div>
+                        {{/activity}}
+                        {{#success_criteria}}
+                        <div class="small"><strong>{{#str}}ai_success_criteria, mod_plugnmeet{{/str}}:</strong> {{success_criteria}}</div>
+                        {{/success_criteria}}
+                    </div>
+                    {{/next_session_plan}}
+                </div>
+                {{/has_next_session_plan}}
+            </div>
+            {{/has_next_session}}
+
             {{#previous_session_context_prompt}}
             <details class="mt-2">
                 <summary class="small">{{#str}}ai_previous_session_context, mod_plugnmeet{{/str}}</summary>

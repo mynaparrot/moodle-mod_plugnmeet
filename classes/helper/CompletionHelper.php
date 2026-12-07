@@ -211,6 +211,12 @@ class CompletionHelper {
             'previous_session_context_prompt' => (string)($summary['continuation']['previous_session_context_prompt'] ?? ''),
             'speech_evaluation' => (array)($summary['speech_evaluation'] ?? []),
             'generated_at' => (string)($summary['generated_at'] ?? ''),
+            // Complete sections kept for cross-session AI continuity.
+            'previous_session_context' => [
+                'evaluation' => (array)($summary['evaluation'] ?? []),
+                'continuation' => (array)($summary['continuation'] ?? []),
+                'narrative_summary' => (string)($summary['narrative_summary'] ?? ''),
+            ],
         ];
 
         $results = self::evaluate_criteria($aggregatedstats, $plugnmeet);
@@ -325,7 +331,16 @@ class CompletionHelper {
         $data = new \stdClass();
         $data->plugnmeetid = $plugnmeet->id;
         $data->userid = $userid;
-        $data->statsdata = json_encode($aggregatedstats);
+        try {
+            $data->statsdata = json_encode(
+                $aggregatedstats,
+                JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE
+            );
+        } catch (\JsonException $e) {
+            debugging('mod_plugnmeet: unable to encode user stats: ' . $e->getMessage(), DEBUG_DEVELOPER);
+            RoomHelper::write_log_event((string)$plugnmeet->id, 'save_user_stats', $e->getMessage());
+            return;
+        }
         $data->is_present = $ispresent;
         $data->timemodified = time();
 

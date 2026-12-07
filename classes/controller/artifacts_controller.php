@@ -368,7 +368,6 @@ class artifacts_controller {
         $evaluation = $summary['evaluation'] ?? [];
         $quiz = $summary['quiz_evaluation'] ?? [];
         $workspace = $summary['workspace_activity'] ?? [];
-        $continuation = $summary['continuation'] ?? [];
         $masterylevel = (string)($evaluation['mastery_level'] ?? '');
 
         $context['is_ai_session_summary'] = true;
@@ -493,18 +492,118 @@ class artifacts_controller {
         $context['has_tools_used'] = !empty($toolsused);
         $context['tools_used'] = $toolsused;
 
-        $context['next_session_focus'] = (string)($continuation['next_session_focus'] ?? '');
-        $context['recommended_warm_up'] = (string)($continuation['recommended_warm_up'] ?? '');
-        $context['unfinished_subtopics'] = array_values((array)($continuation['unfinished_subtopics'] ?? []));
-        $context['has_unfinished_subtopics'] = !empty($context['unfinished_subtopics']);
-        $context['previous_session_context_prompt'] = (string)($continuation['previous_session_context_prompt'] ?? '');
+        $context = array_merge($context, $this->normalize_continuation((array)($summary['continuation'] ?? [])));
         $context['continuity_enabled'] = !empty($roommetadata['enable_continuity'] ?? 1);
-        $context['has_continuation'] = $context['next_session_focus'] !== ''
-            || $context['recommended_warm_up'] !== ''
-            || $context['has_unfinished_subtopics']
-            || $context['previous_session_context_prompt'] !== '';
 
         $context = array_merge($context, RoomHelper::build_ai_usage($summary));
+    }
+
+    /**
+     * Normalizes the continuation block of an AI session summary for the template.
+     *
+     * @param array $continuation
+     * @return array
+     */
+    private function normalize_continuation(array $continuation): array {
+        $stringvalue = static function ($value): string {
+            return is_scalar($value) ? trim((string)$value) : '';
+        };
+        $stringlist = static function ($value) use ($stringvalue): array {
+            $list = [];
+            foreach ((array)$value as $item) {
+                $item = $stringvalue($item);
+                if ($item !== '') {
+                    $list[] = $item;
+                }
+            }
+
+            return array_values($list);
+        };
+
+        $normalized = [];
+        foreach (['what_was_covered', 'open_questions_or_loops', 'unfinished_subtopics', 'next_step_success_criteria'] as $key) {
+            $normalized[$key] = $stringlist($continuation[$key] ?? []);
+        }
+        foreach ([
+            'last_completed_activity',
+            'active_activity_at_stop',
+            'exact_stopping_point',
+            'next_session_focus',
+            'recommended_warm_up',
+            'next_concrete_action',
+            'previous_session_context_prompt',
+        ] as $key) {
+            $normalized[$key] = $stringvalue($continuation[$key] ?? '');
+        }
+
+        $activities = [];
+        foreach ((array)($continuation['completed_activities'] ?? []) as $activity) {
+            if (!is_array($activity)) {
+                continue;
+            }
+            $entry = [
+                'title' => $stringvalue($activity['title'] ?? ''),
+                'surface' => $stringvalue($activity['surface'] ?? ''),
+                'what_agent_did' => $stringvalue($activity['what_agent_did'] ?? ''),
+                'what_participant_did' => $stringvalue($activity['what_participant_did'] ?? ''),
+                'outcome' => $stringvalue($activity['outcome'] ?? ''),
+            ];
+            // Drop entirely empty entries so they do not render as blank cards.
+            if (implode('', $entry) === '') {
+                continue;
+            }
+            $activities[] = $entry;
+        }
+        $normalized['completed_activities'] = array_values($activities);
+
+        $plan = [];
+        foreach ((array)($continuation['next_session_plan'] ?? []) as $step) {
+            if (!is_array($step)) {
+                continue;
+            }
+            $entry = [
+                'order' => (int)($step['order'] ?? 0),
+                'objective' => $stringvalue($step['objective'] ?? ''),
+                'activity' => $stringvalue($step['activity'] ?? ''),
+                'success_criteria' => $stringvalue($step['success_criteria'] ?? ''),
+            ];
+            // Drop empty unordered steps so they do not render as "0." headings.
+            if ($entry['order'] === 0
+                    && $entry['objective'] . $entry['activity'] . $entry['success_criteria'] === '') {
+                continue;
+            }
+            $plan[] = $entry;
+        }
+        $normalized['next_session_plan'] = array_values($plan);
+
+        foreach ([
+            'what_was_covered',
+            'completed_activities',
+            'open_questions_or_loops',
+            'unfinished_subtopics',
+            'next_step_success_criteria',
+            'next_session_plan',
+        ] as $key) {
+            $normalized['has_' . $key] = !empty($normalized[$key]);
+        }
+
+        $normalized['has_stopping_point'] = $normalized['last_completed_activity'] !== ''
+            || $normalized['active_activity_at_stop'] !== ''
+            || $normalized['exact_stopping_point'] !== '';
+        $normalized['has_open_loops'] = $normalized['has_open_questions_or_loops'] || $normalized['has_unfinished_subtopics'];
+        $normalized['has_next_session'] = $normalized['next_session_focus'] !== ''
+            || $normalized['recommended_warm_up'] !== ''
+            || $normalized['next_concrete_action'] !== ''
+            || $normalized['has_next_step_success_criteria']
+            || $normalized['has_next_session_plan'];
+        $normalized['has_continuation'] = $normalized['has_what_was_covered']
+            || $normalized['has_completed_activities']
+            || $normalized['has_stopping_point']
+            || $normalized['has_open_loops']
+            || $normalized['has_next_session']
+            || $normalized['previous_session_context_prompt'] !== '';
+
+        return $normalized;
     }
 
     /**
@@ -543,6 +642,11 @@ class artifacts_controller {
             return null;
         }
 
+        // Evaluation, continuation and narrative come only from the cached full context.
+        $previous = is_array($cached['previous_session_context'] ?? null) ? $cached['previous_session_context'] : [];
+        $evaluation = is_array($previous['evaluation'] ?? null) ? $previous['evaluation'] : [];
+        $continuation = is_array($previous['continuation'] ?? null) ? $previous['continuation'] : [];
+
         return [
             'session' => [
                 'agent_display_name' => (string)($cached['agent_display_name'] ?? ''),
@@ -551,25 +655,22 @@ class artifacts_controller {
                 'turns_count' => (int)($cached['turns_count'] ?? 0),
             ],
             'evaluation' => [
-                'overall_score' => (int)($cached['overall_score'] ?? 0),
-                'mastery_level' => (string)($cached['mastery_level'] ?? ''),
-                'participation_level' => (string)($cached['participation_level'] ?? ''),
-                'concepts_mastered' => (array)($cached['concepts_mastered'] ?? []),
-                'concepts_practiced' => (array)($cached['concepts_practiced'] ?? []),
-                'struggled_with' => (array)($cached['struggled_with'] ?? []),
+                'overall_score' => (int)($evaluation['overall_score'] ?? 0),
+                'mastery_level' => (string)($evaluation['mastery_level'] ?? ''),
+                'participation_level' => (string)($evaluation['participation_level'] ?? ''),
+                'concepts_mastered' => array_values((array)($evaluation['concepts_mastered'] ?? [])),
+                'concepts_practiced' => array_values((array)($evaluation['concepts_practiced'] ?? [])),
+                'struggled_with' => array_values((array)($evaluation['struggled_with'] ?? [])),
+                'vocabulary_or_key_terms' => array_values((array)($evaluation['vocabulary_or_key_terms'] ?? [])),
+                'rubric_notes' => (string)($evaluation['rubric_notes'] ?? ''),
             ],
-            'narrative_summary' => (string)($cached['narrative_summary'] ?? ''),
+            'narrative_summary' => (string)($previous['narrative_summary'] ?? ''),
             'quiz_evaluation' => [
                 'total_quizzes' => (int)($cached['quiz_total'] ?? 0),
                 'accuracy_percent' => (int)($cached['quiz_accuracy_percent'] ?? 0),
             ],
-            'speech_evaluation' => (array)($cached['speech_evaluation'] ?? []),
-            'continuation' => [
-                'next_session_focus' => (string)($cached['next_session_focus'] ?? ''),
-                'recommended_warm_up' => (string)($cached['recommended_warm_up'] ?? ''),
-                'unfinished_subtopics' => (array)($cached['unfinished_subtopics'] ?? []),
-                'previous_session_context_prompt' => (string)($cached['previous_session_context_prompt'] ?? ''),
-            ],
+            'speech_evaluation' => is_array($cached['speech_evaluation'] ?? null) ? $cached['speech_evaluation'] : [],
+            'continuation' => $continuation,
         ];
     }
 

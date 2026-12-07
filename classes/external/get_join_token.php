@@ -33,6 +33,7 @@ use core_external\external_single_structure;
 use mod_plugnmeet\helper\plugNmeetConnect;
 use mod_plugnmeet\helper\RoomHelper;
 use mod_plugnmeet\helper\ExtensionManager;
+use Mynaparrot\PlugnmeetProto\AIAgentSessionSummary;
 use Mynaparrot\PlugnmeetProto\UserMetadata;
 use Exception;
 
@@ -201,9 +202,28 @@ class get_join_token extends external_api {
                 ], 'statsdata');
                 if ($statsrecord && !empty($statsrecord->statsdata)) {
                     $statsdata = json_decode($statsrecord->statsdata, true) ?: [];
-                    $prevcontext = trim((string)($statsdata['ai_session_summary']['previous_session_context_prompt'] ?? ''));
-                    if ($prevcontext !== '') {
-                        $usermetadata->setPreviousSessionContext(\core_text::substr($prevcontext, 0, 2000));
+                    $prevcontext = $statsdata['ai_session_summary']['previous_session_context'] ?? null;
+                    if (is_array($prevcontext)) {
+                        $hasevaluation = !empty($prevcontext['evaluation']);
+                        $hascontinuation = !empty($prevcontext['continuation']);
+                        $hasnarrative = trim((string)($prevcontext['narrative_summary'] ?? '')) !== '';
+                        if ($hasevaluation || $hascontinuation || $hasnarrative) {
+                            try {
+                                $json = json_encode(
+                                    $prevcontext,
+                                    JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE
+                                );
+                                $summary = new AIAgentSessionSummary();
+                                $summary->mergeFromJsonString($json, true);
+                                $usermetadata->setPreviousSessionContext($summary->serializeToJsonString());
+                            } catch (Exception $e) {
+                                // Never expose the stored context; join without continuity.
+                                debugging(
+                                    'mod_plugnmeet: skipping previous session context (' . get_class($e) . ')',
+                                    DEBUG_DEVELOPER
+                                );
+                            }
+                        }
                     }
                 }
             }
