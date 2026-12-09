@@ -807,6 +807,24 @@ class mod_plugnmeet_mod_form extends moodleform_mod {
             $mform->addHelpButton("{$prefix}[allowed_knowledge_urls]", 'ai_allowed_knowledge_urls', 'mod_plugnmeet');
         }
 
+        // Tools the agent may use. Every enabled tool is sent to the model on each turn.
+        $mform->addElement('html', html_writer::empty_tag('hr', ['class' => 'my-4']));
+        $mform->addElement(
+            'static',
+            'ai_agent_tools_heading',
+            get_string('ai_agent_tools', 'mod_plugnmeet'),
+            html_writer::div(get_string('ai_agent_tools_desc', 'mod_plugnmeet'), 'text-muted')
+        );
+
+        foreach (['allow_whiteboard_write', 'allow_vision_capture', 'allow_notepad_write', 'allow_polls', 'allow_chat_message'] as $field) {
+            $mform->addElement('advcheckbox', "{$prefix}[{$field}]", get_string("ai_{$field}", 'mod_plugnmeet'));
+            $mform->setDefault("{$prefix}[{$field}]", 1);
+            $mform->addHelpButton("{$prefix}[{$field}]", "ai_{$field}", 'mod_plugnmeet');
+        }
+
+        // Vision capture is meaningless once the whiteboard toolset is removed.
+        $mform->hideIf("{$prefix}[allow_vision_capture]", "{$prefix}[allow_whiteboard_write]", 'eq', 0);
+
         // Advanced settings.
         $mform->addElement('textarea', "{$prefix}[allowed_subtopics]", get_string('ai_allowed_subtopics', 'mod_plugnmeet'), ['rows' => 3, 'cols' => 60]);
         $mform->setType("{$prefix}[allowed_subtopics]", PARAM_TEXT);
@@ -836,12 +854,6 @@ class mod_plugnmeet_mod_form extends moodleform_mod {
         $mform->setType("{$prefix}[speaking_rate]", PARAM_FLOAT);
         $mform->setDefault("{$prefix}[speaking_rate]", '1.0');
         $mform->setAdvanced("{$prefix}[speaking_rate]");
-
-        foreach (['allow_whiteboard_write', 'allow_vision_capture', 'allow_polls', 'allow_notepad_write', 'allow_chat_message'] as $field) {
-            $mform->addElement('advcheckbox', "{$prefix}[{$field}]", get_string("ai_{$field}", 'mod_plugnmeet'));
-            $mform->setDefault("{$prefix}[{$field}]", 1);
-            $mform->setAdvanced("{$prefix}[{$field}]");
-        }
 
         // Advanced settings: the activity the student has to complete.
         $mform->addElement(
