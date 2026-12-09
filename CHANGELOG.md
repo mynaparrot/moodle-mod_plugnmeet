@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.1.0](https://github.com/mynaparrot/moodle-mod_plugnmeet/compare/v3.0.14...v3.1.0) (2026-12-09)
+
+
+### Features
+
+* 1-on-1 AI agent ([3f433d1](https://github.com/mynaparrot/moodle-mod_plugnmeet/commit/3f433d1d6a196299ef060bf19234f7a246684c91))
+
+
+### Bug Fixes
+
+* added separate  `Agent workspace tools` section ([a1b577c](https://github.com/mynaparrot/moodle-mod_plugnmeet/commit/a1b577cca6826007dd4bcee35639a64da3d13868))
+* **AI:** save and submit `previous_session_context` with details ([5fb5bca](https://github.com/mynaparrot/moodle-mod_plugnmeet/commit/5fb5bca22f2f6e108112795390826e8b3259624b))
+
 ## [3.0.14](https://github.com/mynaparrot/moodle-mod_plugnmeet/compare/v3.0.13...v3.0.14) (2026-11-02)
 
 
