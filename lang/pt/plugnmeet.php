@@ -515,6 +515,7 @@ $string['required'] = 'Obrigatório';
 
 // Status codes
 $string['status_unknown_status'] = 'Um status desconhecido foi retornado do servidor.';
+$string['server_message'] = 'Server message: %s';
 
 $string['merge_recordings'] = 'Gravações de Fusão';
 $string['merged_file_name'] = 'Nome de ficheiro fundido';
