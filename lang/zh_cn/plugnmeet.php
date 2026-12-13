@@ -515,6 +515,7 @@ $string['required'] = '必需的';
 
 // Status codes
 $string['status_unknown_status'] = '服务器返回了未知状态。';
+$string['server_message'] = 'Server message: %s';
 
 $string['merge_recordings'] = '合并录音';
 $string['merged_file_name'] = '合并文件名';
