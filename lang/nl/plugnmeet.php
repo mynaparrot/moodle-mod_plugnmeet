@@ -515,6 +515,7 @@ $string['required'] = 'Vereist';
 
 // Status codes
 $string['status_unknown_status'] = 'De server heeft een onbekende status geretourneerd.';
+$string['server_message'] = 'Server message: %s';
 
 $string['merge_recordings'] = 'Samenvoegen van opnames';
 $string['merged_file_name'] = 'Samengevoegde bestandsnaam';
