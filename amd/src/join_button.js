@@ -1,5 +1,8 @@
 define(['jquery', 'core/ajax', 'core/notification', 'core/str'], function($, ajax, notification, str) {
 
+    // Server error messages are plain text, but the alert modal renders HTML.
+    const escapeHtml = (text) => $('<div>').text(text || '').html();
+
     const handleJoin = function(e, options, strings) {
         e.preventDefault();
         const joinButton = $('#join_button');
@@ -30,7 +33,7 @@ define(['jquery', 'core/ajax', 'core/notification', 'core/str'], function($, aja
             done: function(data) {
                 joinButton.attr('disabled', false);
                 if (!data.status) {
-                    notification.alert(strings.error, data.msg);
+                    notification.alert(strings.error, escapeHtml(data.msg));
                 } else {
                     window.open(data.url, '_blank');
                 }

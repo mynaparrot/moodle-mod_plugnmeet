@@ -273,7 +273,8 @@ define(['jquery', 'core/ajax', 'core/notification', 'core/modal_factory', 'core/
                         // Scroll back to the top so the message is visible.
                         modal.getRoot().find('.modal-body').scrollTop(0);
                     } else {
-                        Str.get_string('poll_creation_failed', 'mod_plugnmeet', response.msg).done(function(msg) {
+                        // The server message is plain text, but the notification renders HTML.
+                        Str.get_string('poll_creation_failed', 'mod_plugnmeet', escapeHtml(response.msg)).done(function(msg) {
                             showNotice(msg, 'error');
                         }).fail(Notification.exception);
                         $(SELECTORS.submit).attr('disabled', false);

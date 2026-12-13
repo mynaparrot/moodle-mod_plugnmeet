@@ -448,8 +448,12 @@ class RoomHelper {
     /**
      * Returns a localized error message for a PlugNmeet API response.
      *
-     * Prefers the server-provided i18n key (msg_key) when a matching Moodle
-     * string exists, then falls back to the server's own message.
+     * When the server-provided i18n key (msg_key) maps to an existing Moodle
+     * string, the localized summary is followed by the raw server message
+     * formatted with the server_message string (translators may move its %s
+     * placeholder); otherwise only the raw server message is returned.
+     *
+     * The result is plain text: escape it at sinks that render HTML.
      *
      * @param mixed $response
      * @param string $subject
@@ -465,14 +469,18 @@ class RoomHelper {
             return "";
         }
 
+        $msg = $response->getMsg();
+
         if (method_exists($response, "getMsgKey")) {
             $stringid = self::get_msg_key_string_id($response->getMsgKey());
             if ($stringid !== null && get_string_manager()->string_exists($stringid, "mod_plugnmeet")) {
-                return get_string($stringid, "mod_plugnmeet", $subject);
+                $servermessage = sprintf(get_string("server_message", "mod_plugnmeet"), $msg);
+
+                return get_string($stringid, "mod_plugnmeet", $subject) . " " . $servermessage;
             }
         }
 
-        return $response->getMsg();
+        return $msg;
     }
 
     /**

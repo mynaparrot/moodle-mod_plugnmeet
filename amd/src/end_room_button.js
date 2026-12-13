@@ -1,4 +1,8 @@
 define(['jquery', 'core/ajax', 'core/notification'], function($, ajax, notification) {
+
+    // Server error messages are plain text, but notifications render HTML.
+    const escapeHtml = (text) => $('<div>').text(text || '').html();
+
     return {
         init: function(options) {
             $('#end_room_button').on('click', function(e) {
@@ -17,7 +21,7 @@ define(['jquery', 'core/ajax', 'core/notification'], function($, ajax, notificat
                             location.reload();
                         } else {
                             notification.addNotification({
-                                message: response.msg,
+                                message: escapeHtml(response.msg),
                                 type: "error"
                             });
                             that.attr('disabled', false);

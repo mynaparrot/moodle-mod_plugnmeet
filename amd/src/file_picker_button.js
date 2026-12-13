@@ -1,6 +1,9 @@
 define(['jquery', 'core/yui', 'core/notification', 'core/ajax', 'core/str'], function($, Y, notification, ajax, str) {
     "use strict";
 
+    // Server error messages are plain text, but notifications render HTML.
+    const escapeHtml = (text) => $('<div>').text(text || '').html();
+
     return {
         init: function(buttonSelector) {
             const button = $(buttonSelector);
@@ -39,7 +42,7 @@ define(['jquery', 'core/yui', 'core/notification', 'core/ajax', 'core/str'], fun
                                 const msg = await str.get_string('upload_to_whiteboard_success', 'mod_plugnmeet');
 
                                 await notification.addNotification({
-                                    message: response.status ? msg : response.msg,
+                                    message: response.status ? msg : escapeHtml(response.msg),
                                     type: response.status ? 'success' : 'error'
                                 });
                                 button.attr('disabled', false);
