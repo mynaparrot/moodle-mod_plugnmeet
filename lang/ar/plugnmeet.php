@@ -515,6 +515,7 @@ $string['required'] = 'مطلوب';
 
 // Status codes
 $string['status_unknown_status'] = 'تم إرجاع حالة غير معروفة من الخادم.';
+$string['server_message'] = 'Server message: %s';
 
 $string['merge_recordings'] = 'تسجيلات الدمج';
 $string['merged_file_name'] = 'اسم الملف المدمج';
