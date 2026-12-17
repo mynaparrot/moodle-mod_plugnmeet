@@ -421,7 +421,7 @@ $string['character_count_usage'] = 'Nombre de caractères utilisés';
 $string['estimated_cost'] = 'coût estimé';
 $string['file_path'] = 'Chemin du fichier';
 $string['mime_type'] = 'Type MIME';
-$string['created_at'] = 'Créé à';
+$string['created_at'] = 'Créé le';
 $string['meeting_summary'] = 'Résumé de la réunion';
 $string['error_loading_meeting_summary'] = 'Erreur lors du chargement du résumé de la réunion : {$a}';
 
