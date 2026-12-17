@@ -391,7 +391,7 @@ $string['no_recordings'] = 'Aucun enregistrement trouvé.';
 $string['recording_id'] = 'ID d\'enregistrement';
 $string['room_sid'] = 'SID de la salle';
 $string['file_size'] = 'Taille du fichier';
-$string['created_at'] = 'Créé le';
+$string['created_at'] = 'Créé à';
 $string['actions'] = 'Actions';
 $string['view'] = 'Voir';
 $string['play'] = 'Lire';
@@ -421,7 +421,7 @@ $string['character_count_usage'] = 'Nombre de caractères utilisés';
 $string['estimated_cost'] = 'coût estimé';
 $string['file_path'] = 'Chemin du fichier';
 $string['mime_type'] = 'Type MIME';
-$string['created_at'] = 'Créé à';
+$string['created_at'] = 'Created At';
 $string['meeting_summary'] = 'Résumé de la réunion';
 $string['error_loading_meeting_summary'] = 'Erreur lors du chargement du résumé de la réunion : {$a}';
 
