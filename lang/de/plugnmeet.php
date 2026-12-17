@@ -421,7 +421,7 @@ $string['character_count_usage'] = 'Zeichenanzahl-Nutzung';
 $string['estimated_cost'] = 'Geschätzte Kosten';
 $string['file_path'] = 'Dateipfad';
 $string['mime_type'] = 'MIME-Typ';
-$string['created_at'] = 'Erstellt am';
+$string['created_at'] = 'Created At';
 $string['meeting_summary'] = 'Besprechungszusammenfassung';
 $string['error_loading_meeting_summary'] = 'Fehler beim Laden der Besprechungszusammenfassung: {$a}';
 
