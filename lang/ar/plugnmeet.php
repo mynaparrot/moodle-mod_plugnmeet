@@ -421,7 +421,7 @@ $string['character_count_usage'] = 'استخدام عدد الأحرف';
 $string['estimated_cost'] = 'التكلفة التقديرية';
 $string['file_path'] = 'مسار الملف';
 $string['mime_type'] = 'نوع MIME';
-$string['created_at'] = 'تم الإنشاء في';
+$string['created_at'] = 'تاريخ الإنشاء';
 $string['meeting_summary'] = 'ملخص الاجتماع';
 $string['error_loading_meeting_summary'] = 'خطأ في تحميل ملخص الاجتماع: {$a}';
 
