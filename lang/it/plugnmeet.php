@@ -421,7 +421,7 @@ $string['character_count_usage'] = 'Utilizzo conteggio caratteri';
 $string['estimated_cost'] = 'Costo stimato';
 $string['file_path'] = 'Percorso del file';
 $string['mime_type'] = 'Tipo MIME';
-$string['created_at'] = 'Creato il';
+$string['created_at'] = 'Created At';
 $string['meeting_summary'] = 'Riepilogo riunione';
 $string['error_loading_meeting_summary'] = 'Errore durante il caricamento del riepilogo della riunione: {$a}';
 
@@ -558,7 +558,7 @@ $string['select_category'] = 'Seleziona una categoria';
 $string['no_categories_found'] = 'Nessuna categoria di domande trovata.';
 $string['invalid_question_category'] = 'La categoria di domande non esiste o non può essere utilizzata come fonte di sondaggio per questa attività.';
 
-// IA agent and tutor settings.
+// AI agent and tutor settings.
 $string['ai_agent_settings_heading'] = 'Agente IA e Tutor';
 $string['ai_agent_settings_heading_desc'] = 'Valori predefiniti e limiti a livello di sito per il tutor IA. Gli insegnanti possono configurarli entro i limiti consentiti per ogni attività.';
 $string['ai_basic_settings_heading'] = 'Nozioni di base sugli agenti IA';
@@ -629,7 +629,7 @@ $string['ai_mcp_scope_ai_agent'] = 'Agente IA';
 $string['ai_mcp_scope_text_chat'] = 'Chat testuale';
 $string['ai_mcp_scope_shared'] = 'Condiviso (agente IA e chat testuale)';
 
-// Activity mode and IA tutor activity settings.
+// Activity mode and AI tutor activity settings.
 $string['activity_mode'] = 'Modalità dell’attività';
 $string['activity_mode_help'] = 'La modalità conferenza corrisponde a una normale stanza live, in cui può essere attivato anche un agente IA nella sezione Analisi. La modalità tutor IA trasforma l’attività in uno spazio di studio privato con un tutor IA.';
 $string['activity_mode_conference'] = 'Videoconferenza in diretta (standard)';
@@ -732,7 +732,7 @@ $string['error_ai_participants_required'] = 'Seleziona almeno uno studente per u
 $string['error_ai_participants_limit'] = 'Al massimo 32 studenti possono essere assegnati a una sessione di IA controllata.';
 $string['error_completion_ai_min_score'] = 'Il punteggio minimo dell\'IA deve essere compreso tra 0 e 100.';
 
-// IA tutor session reporting.
+// AI tutor session reporting.
 $string['join'] = 'Partecipa alla sessione';
 $string['ai_start_tutoring_session'] = 'Avvia la sessione di tutoraggio IA';
 $string['ai_continue_tutoring_session'] = 'Prosegui la sessione di tutoraggio IA';
