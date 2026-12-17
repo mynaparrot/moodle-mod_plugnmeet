@@ -669,9 +669,7 @@ $string['ai_allowed_subtopics'] = 'Zulässige Unterthemen (jeweils eines pro Zei
 $string['ai_forbidden_topics'] = 'Unzulässige Themen (jeweils eines pro Zeile)';
 $string['ai_strict_topic_enforcement'] = 'Unterrichtsthema strikt einhalten';
 $string['ai_topic_anchor_interval_turns'] = 'Thema alle N Gesprächsrunden erneut aufgreifen';
-$string['ai_spoken_lang'] = 'Sprachcode der gesprochenen Sprache';
-$string['ai_target_lang'] = 'Sprachcode der Zielsprache';
-$string['ai_instruction_lang'] = 'Sprachcode der Anweisungen';
+$string['ai_agent_lang'] = 'Agent language code (empty = en-US)';
 $string['ai_voice'] = 'Stimme';
 $string['ai_speaking_rate'] = 'Sprechgeschwindigkeit';
 $string['ai_agent_tools'] = 'Werkzeuge des KI-Agenten';
