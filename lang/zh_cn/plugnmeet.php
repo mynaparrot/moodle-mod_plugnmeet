@@ -27,7 +27,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['modulename'] = 'plugNmeet';
 $string['modulename_help'] = 'PlugNmeet 活动模块允许您在 Moodle 内创建和管理实时网络会议会话。';
-$string['modulename_link'] = 'mod/plugnmeet/查看';
+$string['modulename_link'] = 'mod/plugnmeet/view';
 $string['modulenameplural'] = 'plugNmeets';
 $string['pluginadministration'] = 'PlugNmeet 管理';
 $string['pluginname'] = 'plugNmeet';
@@ -65,7 +65,7 @@ $string['allow_guest_global'] = '允许访客全局访问';
 $string['allow_guest_global_desc'] = '此功能用作总开关。如果禁用，教师在创建或编辑活动时将看不到启用访客加入的选项。';
 $string['guest_link_expiration'] = '访客链接过期时间（小时）';
 $string['guest_link_expiration_desc'] = '决定教师生成访客访问链接后，该链接保持有效时长为多少小时。';
-$string['defaults'] = '技术性违约';
+$string['defaults'] = '技术默认设置';
 $string['defaults_desc'] = '默认技术配置应用于每个新的 PlugNmeet 会话。';
 $string['enable_dynacast'] = '启用 Dynacast';
 $string['enable_dynacast_des'] = '通过动态暂停未被参与者观看的视频层来优化性能。这显著降低了服务器端的CPU和带宽使用。';
@@ -323,7 +323,7 @@ $string['is_active'] = '处于活动状态';
 $string['room_info'] = '直播课程详情';
 $string['participants_info'] = '在线参与者';
 $string['room_id'] = '房间号';
-$string['creation_time'] = '创世时间';
+$string['creation_time'] = '创建时间';
 $string['name'] = '姓名';
 $string['user_id'] = '用户身份';
 $string['is_admin'] = '管理员';
@@ -477,7 +477,7 @@ $string['analytics_user_interface_invisible'] = '界面不可见计数';
 $string['analytics_user_connection_quality'] = '连接质量';
 $string['analytics_user_connection_quality_excellent'] = '出色的';
 $string['analytics_user_connection_quality_good'] = '好的';
-$string['analytics_user_connection_quality_poor'] = '贫穷的';
+$string['analytics_user_connection_quality_poor'] = '差';
 
 $string['users_info'] = '用户信息';
 $string['polls'] = '民意调查';
@@ -489,16 +489,16 @@ $string['checkcompletiontask'] = '检查插头是否完成';
 // attendance.php
 $string['attendance_report'] = '出勤报告';
 $string['status'] = '地位';
-$string['present'] = '展示';
+$string['present'] = '出席';
 $string['absent'] = '缺席的';
 $string['incomplete'] = '未完成';
 $string['completed'] = '完全的';
-$string['minutes_attended'] = '出席会议记录';
+$string['minutes_attended'] = '出席分钟数';
 $string['last_updated'] = '最后更新时间';
 $string['mic_duration'] = '麦克风启用持续时间';
 $string['webcam_duration'] = '启用摄像头持续时间';
 $string['participation_progress'] = '参与进展';
-$string['attendance_duration'] = '出席会议记录';
+$string['attendance_duration'] = '出席分钟数';
 $string['attendance_webcam_status'] = '已启用摄像头';
 $string['attendance_mic_status'] = '麦克风已启用';
 $string['attendance_talked_duration'] = '谈话时长';
@@ -510,12 +510,12 @@ $string['attendance_mic_duration'] = '麦克风启用持续时间';
 $string['attendance_whiteboard_annotated'] = '白板上的注释';
 $string['attendance_ai_sessions_completed'] = '完成的 AI 辅导课程';
 $string['attendance_ai_best_score'] = '最佳 AI 评分';
-$string['met'] = '梅特';
+$string['met'] = '已满足';
 $string['required'] = '必需的';
 
 // Status codes
 $string['status_unknown_status'] = '服务器返回了未知状态。';
-$string['server_message'] = 'Server message: %s';
+$string['server_message'] = '服务器消息：%s';
 
 $string['merge_recordings'] = '合并录音';
 $string['merged_file_name'] = '合并文件名';
@@ -547,7 +547,7 @@ $string['poll_mode_help'] = '在测验模式下，参与者在投票结束后看
 $string['poll_duration'] = '自动关闭时间（分钟）';
 $string['poll_duration_help'] = '最多允许60分钟。0 = 无限制';
 $string['no_quizzes_found'] = '本课程中没有小测验';
-$string['room_not_active'] = '创建投票必须有活动空间';
+$string['room_not_active'] = '房间必须处于活动状态才能创建投票。';
 $string['polls_not_allowed'] = '该房间不启用投票';
 $string['poll_invalid_question'] = '所选问题无法转换为投票。';
 $string['poll_question_tie'] = '这个问题有多个选项，且分数相同，且不能转换为投票。';
@@ -555,7 +555,7 @@ $string['select_source'] = '精选来源';
 $string['source_quiz'] = '问答';
 $string['source_question_bank'] = '题库';
 $string['select_category'] = '精选类别';
-$string['no_categories_found'] = '未找到题类';
+$string['no_categories_found'] = '未找到题目类别。';
 $string['invalid_question_category'] = '该问题类别不存在，或无法作为本次活动的投票来源。';
 
 // AI agent and tutor settings.
@@ -580,8 +580,8 @@ $string['ai_avatar_custom_enabled'] = '启用自定义头像提供程序（BYOK�
 $string['ai_avatar_custom_enabled_desc'] = '使用你自己的头像提供商凭据和头像，而不是 plugNmeet 默认设置。';
 $string['ai_avatar_provider'] = '头像提供者';
 $string['ai_avatar_provider_desc'] = '用于自带密钥请求的头像服务提供商。';
-$string['ai_avatar_provider_beyond_presence'] = '超越存在';
-$string['ai_avatar_provider_anam'] = '阿南';
+$string['ai_avatar_provider_beyond_presence'] = 'Beyond Presence';
+$string['ai_avatar_provider_anam'] = 'Anam';
 $string['ai_avatar_provider_simli'] = 'Simli';
 $string['ai_avatar_id'] = '默认头像 ID';
 $string['ai_avatar_id_desc'] = '用于自定义头像请求的提供者专用头像或人脸 ID。保持空以使用提供者默认值。';

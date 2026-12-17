@@ -274,7 +274,7 @@ $string['lock_chat_file_share'] = 'قفل مشاركة الملفات';
 $string['lock_chat_file_share_help'] = 'يمنع المشاركين من تحميل أو مشاركة الملفات داخل منطقة الدردشة.';
 $string['lock_private_chat'] = 'قفل الدردشة الخاصة';
 $string['lock_private_chat_help'] = 'يعطل المراسلة الخاصة الفردية بين المشاركين. ملاحظة: لا يزال بإمكان المشاركين إرسال رسائل خاصة إلى المشرفين للحصول على المساعدة أو طرح الأسئلة.';
-$string['lock_reactions'] = 'ردود فعل الأقفال';
+$string['lock_reactions'] = 'قفل التفاعلات';
 $string['lock_reactions_help'] = 'يمنع المشاركين من إرسال أي ردود فعل أثناء الجلسة.';
 
 $string['completion_minutes'] = 'الدقائق التي تم حضورها';
@@ -396,7 +396,7 @@ $string['actions'] = 'الإجراءات';
 $string['view'] = 'عرض';
 $string['play'] = 'تشغيل';
 $string['download'] = 'تنزيل';
-$string['delete'] = 'يمسح';
+$string['delete'] = 'حذف';
 $string['delete_confirm'] = 'هل أنت متأكد من رغبتك في حذف هذا؟';
 $string['delete_success'] = 'تم الحذف بنجاح.';
 $string['recording_details'] = 'تفاصيل التسجيل';
@@ -412,7 +412,7 @@ $string['session_ended_at'] = 'انتهت الجلسة في';
 // artifacts.php
 $string['no_artifacts'] = 'لم يتم العثور على قطع أثرية.';
 $string['artifact_id'] = 'معرف القطعة الأثرية';
-$string['type'] = 'يكتب';
+$string['type'] = 'النوع';
 $string['artifact_details'] = 'تفاصيل القطعة الأثرية';
 $string['no_permission'] = 'ليس لديك إذن لعرض هذه الصفحة.';
 $string['token_usage'] = 'استخدام الرمز المميز';
@@ -515,11 +515,11 @@ $string['required'] = 'مطلوب';
 
 // Status codes
 $string['status_unknown_status'] = 'تم إرجاع حالة غير معروفة من الخادم.';
-$string['server_message'] = 'Server message: %s';
+$string['server_message'] = 'رسالة الخادم: %s';
 
-$string['merge_recordings'] = 'تسجيلات الدمج';
+$string['merge_recordings'] = 'دمج التسجيلات';
 $string['merged_file_name'] = 'اسم الملف المدمج';
-$string['merge'] = 'الاندماج';
+$string['merge'] = 'دمج';
 $string['close'] = 'إغلاق';
 $string['merge_confirmation'] = 'هل أنت متأكد أنك تريد دمج التسجيلات المختارة؟';
 $string['modal_merge_recordings_header'] = 'سيتم دمج التسجيلات التالية بهذا الترتيب:';
@@ -534,8 +534,8 @@ $string['error_file_copy'] = 'خطأ أثناء ملف النسخ';
 // Create poll from quiz question.
 $string['create_poll_from_quiz'] = 'إضافة استطلاع من المسابقات';
 $string['create_poll'] = 'إنشاء استطلاع';
-$string['select_quiz'] = 'اختبار مختاري';
-$string['select_question'] = 'سؤال اختيار';
+$string['select_quiz'] = 'اختيار اختبار';
+$string['select_question'] = 'اختيار سؤال';
 $string['poll_created'] = 'تم إنشاء الاستطلاع بنجاح';
 $string['poll_creation_failed'] = 'فشل في إنشاء استطلاع: {$a}';
 $string['no_valid_questions'] = 'هذا الاختبار لا يحتوي على أسئلة صالحة (فقط خيار من متعدد الإجابة وصحيح/خاطئ مدعومة)';
@@ -547,15 +547,15 @@ $string['poll_mode_help'] = 'في وضع الاختبار، يرى المشار�
 $string['poll_duration'] = 'الإغلاق التلقائي بعد (دقائق)';
 $string['poll_duration_help'] = 'الحد الأقصى مسموح به 60 دقيقة. 0 = لا حد';
 $string['no_quizzes_found'] = 'لا توجد اختبارات في هذه الدورة';
-$string['room_not_active'] = 'يجب أن يكون هناك مجال نشط لإنشاء استطلاعات';
+$string['room_not_active'] = 'يجب أن تكون الغرفة نشطة لإنشاء الاستطلاعات';
 $string['polls_not_allowed'] = 'الاستطلاعات غير مفعلة لهذه الغرفة';
 $string['poll_invalid_question'] = 'لا يمكن تحويل السؤال المختار إلى استطلاع.';
 $string['poll_question_tie'] = 'هذا السؤال يحتوي على أكثر من خيار واحد بنفس الدرجة الأعلى ولا يمكن تحويله إلى استطلاع.';
 $string['select_source'] = 'مصدر محدد';
 $string['source_quiz'] = 'الاختبار';
 $string['source_question_bank'] = 'بنك الأسئلة';
-$string['select_category'] = 'فئة مختارة';
-$string['no_categories_found'] = 'تم العثور على فئات بدون أسئلة';
+$string['select_category'] = 'اختيار فئة';
+$string['no_categories_found'] = 'لم يتم العثور على فئات للأسئلة.';
 $string['invalid_question_category'] = 'فئة الأسئلة غير موجودة أو لا يمكن استخدامها كمصدر استطلاع لهذا النشاط.';
 
 // AI agent and tutor settings.
@@ -580,8 +580,8 @@ $string['ai_avatar_custom_enabled'] = 'تمكين مزود الأفاتار ال
 $string['ai_avatar_custom_enabled_desc'] = 'استخدم بيانات اعتماد مزود الأفاتار الخاص بك ورمزك بدلا من الإعدادات الافتراضية ل plugNmeet.';
 $string['ai_avatar_provider'] = 'مزود الأفاتار';
 $string['ai_avatar_provider_desc'] = 'مزود الصور الرمزية المستخدم لطلبات جلب مفتاحك الخاص.';
-$string['ai_avatar_provider_beyond_presence'] = 'ما وراء الحضور';
-$string['ai_avatar_provider_anam'] = 'أنام';
+$string['ai_avatar_provider_beyond_presence'] = 'Beyond Presence';
+$string['ai_avatar_provider_anam'] = 'Anam';
 $string['ai_avatar_provider_simli'] = 'سيملي';
 $string['ai_avatar_id'] = 'معرف الصورة الرمزية الافتراضي';
 $string['ai_avatar_id_desc'] = 'رمز رمزي أو معرف وجه خاص بالمزود المستخدم لطلبات الصورة الرمزية المخصصة. اترك فارغا لاستخدام الإعداد الافتراضي للمود.';

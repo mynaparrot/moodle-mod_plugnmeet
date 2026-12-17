@@ -27,7 +27,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['modulename'] = 'plugNmeet';
 $string['modulename_help'] = 'Модуль активності PlugNmeet дозволяє створювати та керувати сеансами веб-конференцій у режимі реального часу прямо з Moodle.';
-$string['modulename_link'] = 'мод/плагін/перегляд';
+$string['modulename_link'] = 'mod/plugnmeet/view';
 $string['modulenameplural'] = 'plugNmeets';
 $string['pluginadministration'] = 'Адміністрування PlugNmeet';
 $string['pluginname'] = 'plugNmeet';
@@ -183,7 +183,7 @@ $string['enable_auto_cloud_recording'] = 'Увімкнути автоматич�
 $string['enable_auto_cloud_recording_help'] = 'Автоматично запускає хмарний запис у момент приєднання першого модератора до сесії. Ідеально підходить для того, щоб гарантувати, що жодна лекція не буде забута.';
 $string['allow_local_recording'] = 'Дозволити локальний запис';
 $string['allow_local_recording_help'] = 'Дозволяє записувати безпосередньо на комп’ютер. **Примітка:** Потрібен Google Chrome. Щоб записати весь звук сеансу, користувач повинен надати спільний доступ до своєї «Вкладки Chrome» та встановити прапорець «Також поділитися аудіо вкладки». Після завершення файл зберігається локально на пристрої.';
-$string['only_record_admin_webcams'] = 'Лише вебкамери адміністратора записів';
+$string['only_record_admin_webcams'] = 'Записувати лише відео з вебкамер адміністраторів';
 $string['only_record_admin_webcams_help'] = 'Якщо увімкнено, у запис будуть включені лише вебкамери адміністраторів.';
 
 $string['allow_chat'] = 'Дозволити чат (глобальний головний комутатор)';
@@ -394,7 +394,7 @@ $string['file_size'] = 'Розмір файлу';
 $string['created_at'] = 'Створено в';
 $string['actions'] = 'Дії';
 $string['view'] = 'Переглянути';
-$string['play'] = 'Грати';
+$string['play'] = 'Відтворити';
 $string['download'] = 'Завантажити';
 $string['delete'] = 'Видалити';
 $string['delete_confirm'] = 'Ви впевнені, що хочете це видалити?';
@@ -510,16 +510,16 @@ $string['attendance_mic_duration'] = 'Тривалість увімкнення 
 $string['attendance_whiteboard_annotated'] = 'Записів на дошці';
 $string['attendance_ai_sessions_completed'] = 'Сесії репетиторства з ШІ завершено';
 $string['attendance_ai_best_score'] = 'Найкращий AI-рейтинг';
-$string['met'] = 'Зустрічалися';
+$string['met'] = 'Виконано';
 $string['required'] = 'Обов\'язково';
 
 // Status codes
 $string['status_unknown_status'] = 'Сервер повернув невідомий статус.';
-$string['server_message'] = 'Server message: %s';
+$string['server_message'] = 'Повідомлення сервера: %s';
 
 $string['merge_recordings'] = 'Об\'єднати записи';
 $string['merged_file_name'] = 'Назва об\'єднаного файлу';
-$string['merge'] = 'Злиття';
+$string['merge'] = 'Об’єднати';
 $string['close'] = 'Закриття';
 $string['merge_confirmation'] = 'Ви впевнені, що хочете об\'єднати вибрані записи?';
 $string['modal_merge_recordings_header'] = 'Наступні записи будуть об\'єднані в такому порядку:';
@@ -534,8 +534,8 @@ $string['error_file_copy'] = 'Помилка під час копіювання 
 // Create poll from quiz question.
 $string['create_poll_from_quiz'] = 'Додати опитування з вікторини';
 $string['create_poll'] = 'Створити опитування';
-$string['select_quiz'] = 'Вибрана вікторина';
-$string['select_question'] = 'Вибрати питання';
+$string['select_quiz'] = 'Вибрати тест';
+$string['select_question'] = 'Вибрати запитання';
 $string['poll_created'] = 'Опитування успішно створено';
 $string['poll_creation_failed'] = 'Не вдалося створити опитування: {$a}';
 $string['no_valid_questions'] = 'У цій вікторині немає дійсних питань (підтримуються лише відповідь з множинною відповіддю та правильно/хибно)';
@@ -547,14 +547,14 @@ $string['poll_mode_help'] = 'У режимі вікторини учасники
 $string['poll_duration'] = 'Автоматичне закриття після (хвилин)';
 $string['poll_duration_help'] = 'Максимум дозволено 60 хвилин. 0 = без обмежень';
 $string['no_quizzes_found'] = 'У цьому курсі не знайдено тестів';
-$string['room_not_active'] = 'Для створення опитувань має бути активний простір';
+$string['room_not_active'] = 'Для створення опитувань кімната має бути активною.';
 $string['polls_not_allowed'] = 'Опитування для цієї кімнати не увімкнені';
 $string['poll_invalid_question'] = 'Вибране питання не можна перетворити на опитування.';
 $string['poll_question_tie'] = 'Це питання має більше ніж один варіант з однаковим найвищим балом і не може бути перетворене на опитування.';
 $string['select_source'] = 'Вибрати джерело';
 $string['source_quiz'] = 'Тест';
 $string['source_question_bank'] = 'Банк запитань';
-$string['select_category'] = 'Вибрана категорія';
+$string['select_category'] = 'Вибрати категорію';
 $string['no_categories_found'] = 'Категорії запитань не знайдено';
 $string['invalid_question_category'] = 'Категорія запитань не існує або не може використовуватися як джерело опитування для цієї активності.';
 
@@ -580,8 +580,8 @@ $string['ai_avatar_custom_enabled'] = 'Увімкнути Custom Avatar Provider
 $string['ai_avatar_custom_enabled_desc'] = 'Використовуйте власні облікові дані провайдера аватара та аватар замість стандартних налаштувань plugNmeet.';
 $string['ai_avatar_provider'] = 'Провайдер аватара';
 $string['ai_avatar_provider_desc'] = 'Провайдер аватарів, який використовується для запитів «принести власний ключ».';
-$string['ai_avatar_provider_beyond_presence'] = 'За межами присутності';
-$string['ai_avatar_provider_anam'] = 'Анам';
+$string['ai_avatar_provider_beyond_presence'] = 'Beyond Presence';
+$string['ai_avatar_provider_anam'] = 'Anam';
 $string['ai_avatar_provider_simli'] = 'Сімлі';
 $string['ai_avatar_id'] = 'Ідентифікатор аватара за замовчуванням';
 $string['ai_avatar_id_desc'] = 'Специфічний для провайдера аватар або ідентифікатор обличчя, що використовуються для власних запитів аватара. Залиште порожнім, щоб використовувати провайдер за замовчуванням.';
