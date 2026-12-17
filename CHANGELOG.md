@@ -1,5 +1,23 @@
 # Changelog
 
+## [3.1.0](https://github.com/mynaparrot/moodle-mod_plugnmeet/compare/v3.0.14...v3.1.0) (2026-12-17)
+
+
+### Features
+
+* 1-on-1 AI agent ([3f433d1](https://github.com/mynaparrot/moodle-mod_plugnmeet/commit/3f433d1d6a196299ef060bf19234f7a246684c91))
+
+
+### Bug Fixes
+
+* added separate  `Agent workspace tools` section ([a1b577c](https://github.com/mynaparrot/moodle-mod_plugnmeet/commit/a1b577cca6826007dd4bcee35639a64da3d13868))
+* **AI:** save and submit `previous_session_context` with details ([5fb5bca](https://github.com/mynaparrot/moodle-mod_plugnmeet/commit/5fb5bca22f2f6e108112795390826e8b3259624b))
+* display server error message as well ([1ef8629](https://github.com/mynaparrot/moodle-mod_plugnmeet/commit/1ef862951883b7d75d178d70975f2b1caa780ddf))
+* **locale:** new Crowdin updates ([#124](https://github.com/mynaparrot/moodle-mod_plugnmeet/issues/124)) ([85973e9](https://github.com/mynaparrot/moodle-mod_plugnmeet/commit/85973e90eddf7d397ebdae2595e9c9dbf57c96ad))
+* **locale:** new Crowdin updates ([#127](https://github.com/mynaparrot/moodle-mod_plugnmeet/issues/127)) ([87f72af](https://github.com/mynaparrot/moodle-mod_plugnmeet/commit/87f72af07c6ad2040557f38ac400c7f023821bf9))
+* removed confusing string ([281dece](https://github.com/mynaparrot/moodle-mod_plugnmeet/commit/281dece004c4787d5e7f6d64fc79baf688def763))
+* removed unnecessary fields ([b1c5af6](https://github.com/mynaparrot/moodle-mod_plugnmeet/commit/b1c5af6a28f97268d752ce62ed90cfa9d0ec9439))
+
 ## [3.0.14](https://github.com/mynaparrot/moodle-mod_plugnmeet/compare/v3.0.13...v3.0.14) (2026-11-02)
 
 
