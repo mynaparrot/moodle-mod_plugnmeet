@@ -421,7 +421,7 @@ $string['character_count_usage'] = 'Gebruik van het aantal tekens';
 $string['estimated_cost'] = 'Geschatte kosten';
 $string['file_path'] = 'Bestandspad';
 $string['mime_type'] = 'MIME-type';
-$string['created_at'] = 'Created At';
+$string['created_at'] = 'Gemaakt op';
 $string['meeting_summary'] = 'Samenvatting van de vergadering';
 $string['error_loading_meeting_summary'] = 'Fout laden samenvatting van vergaderingen: {$a}';
 
