@@ -669,9 +669,7 @@ $string['ai_allowed_subtopics'] = 'المواضيع الفرعية المسمو�
 $string['ai_forbidden_topics'] = 'مواضيع ممنوعة (مواضيع واحدة لكل سطر)';
 $string['ai_strict_topic_enforcement'] = 'فرض موضوع الدرس بشكل صارم';
 $string['ai_topic_anchor_interval_turns'] = 'أعد تثبيت الموضوع كل N دورة';
-$string['ai_spoken_lang'] = 'رمز اللغة المنطوقة';
-$string['ai_target_lang'] = 'رمز اللغة المستهدفة';
-$string['ai_instruction_lang'] = 'رمز لغة التعليمات';
+$string['ai_agent_lang'] = 'Agent language code (empty = en-US)';
 $string['ai_voice'] = 'الصوت';
 $string['ai_speaking_rate'] = 'معدل التحدث';
 $string['ai_agent_tools'] = 'Agent workspace tools';
