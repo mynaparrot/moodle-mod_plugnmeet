@@ -152,7 +152,7 @@ $string['allow_screen_share'] = 'Consenti condivisione schermo';
 $string['allow_screen_share_help'] = 'Consenti ai partecipanti di condividere il proprio schermo.';
 $string['allow_broadcasting'] = 'Consenti le trasmissioni (opzione principale)';
 $string['allow_broadcasting_help'] = 'Opzione principale che controlla tutte le funzionalità di trasmissione. Se disattivata, vengono disattivate anche tutte le altre opzioni di trasmissione.';
-$string['allow_rtmp'] = 'Consenti lo streaming RTMP';
+$string['allow_rtmp'] = 'Consenti streaming RTMP';
 $string['allow_rtmp_help'] = 'Consente ai moderatori di trasmettere la sessione in diretta su piattaforme esterne come YouTube, Facebook o Twitch. Ideale per webinar pubblici o lezioni con ospiti.';
 $string['allow_raise_hand'] = 'Consenti di alzare la mano';
 $string['allow_raise_hand_help'] = 'Consente ai partecipanti di alzare la mano.';
@@ -443,7 +443,7 @@ $string['analytics_room_room_total_users'] = 'Totale partecipanti';
 $string['analytics_room_enabled_e2ee'] = 'E2EE abilitato';
 $string['analytics_room_recording_status'] = 'Numero di avvii delle registrazioni';
 $string['analytics_room_rtmp_status'] = 'Numero di avvii dei flussi RTMP';
-$string['analytics_room_speech_service_total_usage'] = 'Utilizzo totale del servizio vocale';
+$string['analytics_room_speech_service_total_usage'] = 'Utilizzo totale servizio vocale';
 $string['analytics_room_external_media_player_status'] = 'Numero di avvii del lettore multimediale esterno';
 $string['analytics_room_shared_notepad_status'] = 'Numero di attivazioni del blocco note condiviso';
 $string['analytics_room_external_display_link_status'] = 'Numero di attivazioni della visualizzazione di link esterni';
@@ -558,7 +558,7 @@ $string['select_category'] = 'Seleziona una categoria';
 $string['no_categories_found'] = 'Nessuna categoria di domande trovata.';
 $string['invalid_question_category'] = 'La categoria di domande non esiste o non può essere utilizzata come fonte di sondaggio per questa attività.';
 
-// IA agent and tutor settings.
+// AI agent and tutor settings.
 $string['ai_agent_settings_heading'] = 'Agente IA e Tutor';
 $string['ai_agent_settings_heading_desc'] = 'Valori predefiniti e limiti a livello di sito per il tutor IA. Gli insegnanti possono configurarli entro i limiti consentiti per ogni attività.';
 $string['ai_basic_settings_heading'] = 'Nozioni di base sugli agenti IA';
@@ -580,7 +580,7 @@ $string['ai_avatar_custom_enabled'] = 'Abilita il provider Avatar Personalizzato
 $string['ai_avatar_custom_enabled_desc'] = 'Utilizzi le credenziali del proprio fornitore di avatar e un avatar personalizzato invece delle impostazioni predefinite di plugNmeet.';
 $string['ai_avatar_provider'] = 'Provider Avatar';
 $string['ai_avatar_provider_desc'] = 'Il provider di avatar usato per le richieste di "porta la propria chiave".';
-$string['ai_avatar_provider_beyond_presence'] = 'Beyond Presence';
+$string['ai_avatar_provider_beyond_presence'] = 'Oltre la presenza';
 $string['ai_avatar_provider_anam'] = 'Anam';
 $string['ai_avatar_provider_simli'] = 'Simli';
 $string['ai_avatar_id'] = 'ID avatar predefinito';
@@ -629,7 +629,7 @@ $string['ai_mcp_scope_ai_agent'] = 'Agente IA';
 $string['ai_mcp_scope_text_chat'] = 'Chat testuale';
 $string['ai_mcp_scope_shared'] = 'Condiviso (agente IA e chat testuale)';
 
-// Activity mode and IA tutor activity settings.
+// Activity mode and AI tutor activity settings.
 $string['activity_mode'] = 'Modalità dell’attività';
 $string['activity_mode_help'] = 'La modalità conferenza corrisponde a una normale stanza live, in cui può essere attivato anche un agente IA nella sezione Analisi. La modalità tutor IA trasforma l’attività in uno spazio di studio privato con un tutor IA.';
 $string['activity_mode_conference'] = 'Videoconferenza in diretta (standard)';
@@ -732,7 +732,7 @@ $string['error_ai_participants_required'] = 'Seleziona almeno uno studente per u
 $string['error_ai_participants_limit'] = 'Al massimo 32 studenti possono essere assegnati a una sessione di IA controllata.';
 $string['error_completion_ai_min_score'] = 'Il punteggio minimo dell\'IA deve essere compreso tra 0 e 100.';
 
-// IA tutor session reporting.
+// AI tutor session reporting.
 $string['join'] = 'Partecipa alla sessione';
 $string['ai_start_tutoring_session'] = 'Avvia la sessione di tutoraggio IA';
 $string['ai_continue_tutoring_session'] = 'Prosegui la sessione di tutoraggio IA';
