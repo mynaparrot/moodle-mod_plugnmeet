@@ -669,9 +669,7 @@ $string['ai_allowed_subtopics'] = 'Разрешённые подтемы (по �
 $string['ai_forbidden_topics'] = 'Запрещённые темы (по одной на строку)';
 $string['ai_strict_topic_enforcement'] = 'Строго соблюдайте тему урока';
 $string['ai_topic_anchor_interval_turns'] = 'Заново закрепляйте тему через каждые N поворотов';
-$string['ai_spoken_lang'] = 'Код устного языка';
-$string['ai_target_lang'] = 'Код целевых языков';
-$string['ai_instruction_lang'] = 'Код языка инструкции';
+$string['ai_agent_lang'] = 'Agent language code (empty = en-US)';
 $string['ai_voice'] = 'Голос';
 $string['ai_speaking_rate'] = 'Частота речей';
 $string['ai_agent_tools'] = 'Agent workspace tools';
