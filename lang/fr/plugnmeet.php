@@ -25,9 +25,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['modulename'] = 'plugNmeet';
+$string['modulename'] = 'branchNmeet';
 $string['modulename_help'] = 'Le module d\'activité PlugNmeet vous permet de créer et de gérer des sessions de conférence web en temps réel depuis Moodle.';
-$string['modulename_link'] = 'mod/plugnmeet/view';
+$string['modulename_link'] = 'mod/plugnmeet/vue';
 $string['modulenameplural'] = 'plugNmeets';
 $string['pluginadministration'] = 'Administration PlugNmeet';
 $string['pluginname'] = 'plugNmeet';
@@ -80,7 +80,7 @@ $string['default_screen_share_resolution_des'] = 'Le paramètre de résolution i
 $string['default_audio_preset'] = 'Préréglage audio par défaut';
 $string['default_audio_preset_des'] = 'Le profil de qualité audio optimisé pour la session.';
 
-$string['branding'] = 'Image de marque et personnalisation';
+$string['branding'] = 'Marque et personnalisation';
 $string['custom_logo'] = 'Logo personnalisé';
 $string['custom_logo_des'] = 'Téléchargez votre logo dans la salle de réunion. Si laissé vide, le logo PlugNmeet par défaut sera utilisé.';
 $string['custom_css_url'] = 'URL CSS personnalisée';
@@ -123,7 +123,7 @@ $string['activerooms'] = 'Salles actives';
 $string['loading'] = 'Chargement...';
 
 // mod_form.php
-$string['roomtitle'] = 'Titre de la salle';
+$string['roomtitle'] = 'Titre de la chambre';
 $string['roomtitle_help'] = 'Le nom utilisé pour l\'activité Moodle et l\'en-tête de la réunion en direct. Il aide les étudiants à identifier la session dans leur cours et à l\'intérieur de la salle.';
 $string['welcome_message'] = 'Message de bienvenue';
 $string['welcome_message_help'] = 'Tout texte saisi ici apparaîtra comme le premier message dans le chat public lorsque les utilisateurs rejoindront la salle. Ceci est utile pour partager des instructions, des liens ou des informations importantes avec les participants à leur entrée.';
@@ -326,7 +326,7 @@ $string['room_id'] = 'ID de la salle';
 $string['creation_time'] = 'Heure de création';
 $string['name'] = 'Nom';
 $string['user_id'] = 'ID de l\'utilisateur';
-$string['is_admin'] = 'Est administrateur';
+$string['is_admin'] = 'Est-ce que l\'administrateur';
 $string['is_presenter'] = 'Présentateur';
 $string['joined_at'] = 'Heure d’arrivée';
 $string['moderator_not_joined'] = 'Un modérateur doit démarrer la session avant que vous ne puissiez la rejoindre.';
@@ -360,7 +360,7 @@ $string['screenshares'] = 'Partages d\'écran';
 // Events
 $string['event_room_started'] = 'Salle démarrée';
 $string['event_room_ended'] = 'Salle terminée';
-$string['event_room_created'] = 'Salle créée';
+$string['event_room_created'] = 'Pièce créée';
 $string['event_session_ended'] = 'Session terminée';
 $string['event_participant_joined'] = 'Participant a rejoint';
 $string['event_participant_left'] = 'Participant a quitté';
@@ -392,7 +392,7 @@ $string['recording_id'] = 'ID d\'enregistrement';
 $string['room_sid'] = 'SID de la salle';
 $string['file_size'] = 'Taille du fichier';
 $string['created_at'] = 'Créé le';
-$string['actions'] = 'Actions';
+$string['actions'] = 'Actes';
 $string['view'] = 'Voir';
 $string['play'] = 'Lire';
 $string['download'] = 'Télécharger';
@@ -404,7 +404,7 @@ $string['recording_creation_time'] = 'Heure de création de l\'enregistrement';
 $string['room_creation_time'] = 'Heure de création de la session';
 $string['back_to_list'] = 'Retour à la liste';
 $string['browser_not_support_video'] = 'Votre navigateur ne prend pas en charge la balise vidéo.';
-$string['room_title'] = 'Titre de la salle';
+$string['room_title'] = 'Titre de la chambre';
 $string['total_participants'] = 'Nombre total de participants';
 $string['session_started_at'] = 'Session commencée le';
 $string['session_ended_at'] = 'Session terminée le';
@@ -412,7 +412,7 @@ $string['session_ended_at'] = 'Session terminée le';
 // artifacts.php
 $string['no_artifacts'] = 'Aucun artefact trouvé.';
 $string['artifact_id'] = 'ID de l\'artefact';
-$string['type'] = 'Type';
+$string['type'] = 'Taper';
 $string['artifact_details'] = 'Détails de l\'artefact';
 $string['no_permission'] = 'Vous n\'avez pas la permission de voir cette page.';
 $string['token_usage'] = 'Utilisation du jeton';
@@ -428,14 +428,14 @@ $string['error_loading_meeting_summary'] = 'Erreur lors du chargement du résum�
 // Analytics strings
 $string['download_excel_report'] = 'Télécharger le rapport Excel';
 $string['download_raw_json'] = 'Télécharger les données brutes';
-$string['room_summary'] = 'Résumé de la salle';
+$string['room_summary'] = 'Résumé de la chambre';
 $string['users_summary'] = 'Résumé des utilisateurs';
 $string['see_excel_report'] = 'Consultez le rapport Excel pour plus de détails.';
 $string['error_loading_analytics'] = 'Erreur lors du chargement des données analytiques : {$a}';
 $string['error_generating_excel'] = 'Erreur lors de la génération du rapport Excel : {$a}';
 
 $string['analytics_room_room_id'] = 'ID de la salle';
-$string['analytics_room_room_title'] = 'Titre de la salle';
+$string['analytics_room_room_title'] = 'Titre de la chambre';
 $string['analytics_room_room_creation'] = 'Heure de création de la salle';
 $string['analytics_room_room_ended'] = 'Heure de fin de la salle';
 $string['analytics_room_room_duration'] = 'Durée de la salle';
@@ -580,7 +580,7 @@ $string['ai_avatar_custom_enabled'] = 'Activer le fournisseur d’avatar personn
 $string['ai_avatar_custom_enabled_desc'] = 'Utilisez vos propres identifiants de fournisseur d’avatar et votre avatar au lieu des paramètres par défaut plugNmeet.';
 $string['ai_avatar_provider'] = 'Fournisseur d’avatar';
 $string['ai_avatar_provider_desc'] = 'Le fournisseur d’avatar utilisé pour les requêtes « apportez votre propre clé ».';
-$string['ai_avatar_provider_beyond_presence'] = 'Beyond Presence';
+$string['ai_avatar_provider_beyond_presence'] = 'Au-delà de la présence';
 $string['ai_avatar_provider_anam'] = 'Anam';
 $string['ai_avatar_provider_simli'] = 'Simli';
 $string['ai_avatar_id'] = 'ID d’avatar par défaut';
