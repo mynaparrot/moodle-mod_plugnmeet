@@ -421,7 +421,7 @@ $string['character_count_usage'] = 'Використана кількість с
 $string['estimated_cost'] = 'Орієнтовна вартість';
 $string['file_path'] = 'Шлях до файлу';
 $string['mime_type'] = 'Тип MIME';
-$string['created_at'] = 'Created At';
+$string['created_at'] = 'Створено в';
 $string['meeting_summary'] = 'Підсумок зустрічі';
 $string['error_loading_meeting_summary'] = 'Помилка завантаження відомостей про зустрічі: {$a}';
 
