@@ -27,7 +27,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['modulename'] = 'plugNmeet';
 $string['modulename_help'] = 'Модуль активності PlugNmeet дозволяє створювати та керувати сеансами веб-конференцій у режимі реального часу прямо з Moodle.';
-$string['modulename_link'] = 'mod/plugnmeet/view';
+$string['modulename_link'] = 'мод/плагін/перегляд';
 $string['modulenameplural'] = 'plugNmeets';
 $string['pluginadministration'] = 'Адміністрування PlugNmeet';
 $string['pluginname'] = 'plugNmeet';
@@ -580,8 +580,8 @@ $string['ai_avatar_custom_enabled'] = 'Увімкнути Custom Avatar Provider
 $string['ai_avatar_custom_enabled_desc'] = 'Використовуйте власні облікові дані провайдера аватара та аватар замість стандартних налаштувань plugNmeet.';
 $string['ai_avatar_provider'] = 'Провайдер аватара';
 $string['ai_avatar_provider_desc'] = 'Провайдер аватарів, який використовується для запитів «принести власний ключ».';
-$string['ai_avatar_provider_beyond_presence'] = 'Beyond Presence';
-$string['ai_avatar_provider_anam'] = 'Anam';
+$string['ai_avatar_provider_beyond_presence'] = 'За межами присутності';
+$string['ai_avatar_provider_anam'] = 'Анам';
 $string['ai_avatar_provider_simli'] = 'Сімлі';
 $string['ai_avatar_id'] = 'Ідентифікатор аватара за замовчуванням';
 $string['ai_avatar_id_desc'] = 'Специфічний для провайдера аватар або ідентифікатор обличчя, що використовуються для власних запитів аватара. Залиште порожнім, щоб використовувати провайдер за замовчуванням.';
