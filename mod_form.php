@@ -843,7 +843,7 @@ class mod_plugnmeet_mod_form extends moodleform_mod {
         $mform->setDefault("{$prefix}[topic_anchor_interval_turns]", 6);
         $mform->setAdvanced("{$prefix}[topic_anchor_interval_turns]");
 
-        foreach (['spoken_lang', 'target_lang', 'instruction_lang', 'voice'] as $field) {
+        foreach (['agent_lang', 'voice'] as $field) {
             $mform->addElement('text', "{$prefix}[{$field}]", get_string("ai_{$field}", 'mod_plugnmeet'));
             $mform->setType("{$prefix}[{$field}]", PARAM_TEXT);
             $mform->setDefault("{$prefix}[{$field}]", '');
@@ -1219,29 +1219,6 @@ class mod_plugnmeet_mod_form extends moodleform_mod {
                 $flatmetadata = $this->flatten_metadata($metadata);
                 foreach ($flatmetadata as $key => $value) {
                     $defaultvalues[$key] = $value;
-                }
-
-                // The removed hybrid mode ran the AI agent inside a conference room.
-                if (($defaultvalues['meta[activity_mode]'] ?? '') === 'hybrid') {
-                    $defaultvalues['meta[activity_mode]'] = 'conference';
-                    $defaultvalues['meta[insights_features][ai_agent_features][is_allow]'] = 1;
-                }
-
-                // Older activities capped the AI session in seconds and the audio/avatar separately.
-                $aiprefix = 'meta[insights_features][ai_agent_features]';
-                if (!isset($defaultvalues["{$aiprefix}[max_session_minutes]"])) {
-                    $legacyseconds = (int)($defaultvalues["{$aiprefix}[max_session_seconds]"] ?? 0);
-                    if ($legacyseconds > 0) {
-                        $defaultvalues["{$aiprefix}[max_session_minutes]"] = max(1, (int)round($legacyseconds / 60));
-                    }
-                }
-                $legacykeys = [
-                    "{$aiprefix}[max_session_seconds]",
-                    "{$aiprefix}[max_audio_minutes]",
-                    "{$aiprefix}[avatar][max_avatar_minutes]",
-                ];
-                foreach ($legacykeys as $legacykey) {
-                    unset($defaultvalues[$legacykey]);
                 }
             }
         }

@@ -432,15 +432,7 @@ class create_room extends external_api {
         // One duration cap in minutes drives the session, the AI audio and the talking avatar.
         $minuteslimit = min(120, max(1, (int)($config->ai_max_session_minutes_limit ?? 60)));
         $defaultminutes = max(1, min($minuteslimit, (int)($config->ai_default_max_session_minutes ?? 30)));
-        if (isset($ai['max_session_minutes'])) {
-            $sessionminutes = (int)$ai['max_session_minutes'];
-        } else if (isset($ai['max_session_seconds'])) {
-            // Older activities only stored the cap in seconds.
-            $sessionminutes = (int)round(((int)$ai['max_session_seconds']) / 60);
-        } else {
-            $sessionminutes = $defaultminutes;
-        }
-        $sessionminutes = max(1, min($minuteslimit, $sessionminutes));
+        $sessionminutes = max(1, min($minuteslimit, (int)($ai['max_session_minutes'] ?? $defaultminutes)));
         unset($ai['max_session_minutes']);
         $ai['max_session_seconds'] = $sessionminutes * 60;
         $ai['max_audio_minutes'] = $sessionminutes;
