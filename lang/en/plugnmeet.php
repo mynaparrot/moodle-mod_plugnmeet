@@ -669,7 +669,7 @@ $string['ai_allowed_subtopics'] = 'Allowed subtopics (one per line)';
 $string['ai_forbidden_topics'] = 'Forbidden topics (one per line)';
 $string['ai_strict_topic_enforcement'] = 'Strictly enforce the lesson topic';
 $string['ai_topic_anchor_interval_turns'] = 'Re-anchor the topic every N turns';
-$string['ai_agent_lang'] = 'Agent language code (empty = English)';
+$string['ai_agent_lang'] = 'Agent language code (empty = en-US)';
 $string['ai_voice'] = 'Voice';
 $string['ai_speaking_rate'] = 'Speaking rate';
 $string['ai_agent_tools'] = 'Agent workspace tools';
