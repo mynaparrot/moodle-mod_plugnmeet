@@ -782,6 +782,7 @@ $string['ai_role'] = '角色';
 $string['ai_prompt_tokens'] = '提示令牌';
 $string['ai_completion_tokens'] = '完成令牌';
 $string['ai_total_tokens'] = '总令牌数';
+$string['ai_text_items'] = 'Text items';
 $string['ai_billed_audio'] = '计费音频';
 $string['ai_usage_breakdown'] = '使用情况分布';
 $string['ai_estimated_cost'] = '预计成本';
