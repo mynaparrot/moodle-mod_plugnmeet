@@ -782,6 +782,7 @@ $string['ai_role'] = 'الدور';
 $string['ai_prompt_tokens'] = 'رموز المطالبات';
 $string['ai_completion_tokens'] = 'رموز الإكمال';
 $string['ai_total_tokens'] = 'إجمالي الرموز';
+$string['ai_text_items'] = 'Text items';
 $string['ai_billed_audio'] = 'الصوت المعلن';
 $string['ai_usage_breakdown'] = 'تفصيل الاستخدام';
 $string['ai_estimated_cost'] = 'التكلفة المقدرة';
