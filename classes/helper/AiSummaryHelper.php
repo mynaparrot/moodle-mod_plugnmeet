@@ -164,6 +164,9 @@ class AiSummaryHelper {
         if (!empty($context['has_ai_usage'])) {
             $rows[get_string('ai_total_tokens', 'mod_plugnmeet')] = $get('usage_total_tokens');
             $rows[get_string('ai_estimated_cost', 'mod_plugnmeet')] = $get('usage_total_estimated_cost');
+            if (!empty($context['has_ai_usage_text_items'])) {
+                $rows[get_string('ai_text_items', 'mod_plugnmeet')] = $get('usage_total_text_items');
+            }
             if (!empty($context['has_ai_usage_audio'])) {
                 $rows[get_string('ai_billed_audio', 'mod_plugnmeet')] = $get('usage_total_audio_formatted');
             }
@@ -209,7 +212,7 @@ class AiSummaryHelper {
         $context = $this->context;
         $sheet = $workbook->add_worksheet(get_string('ai_token_usage', 'mod_plugnmeet'));
         $sheet->set_column(0, 0, 24);
-        $sheet->set_column(1, 5, 20);
+        $sheet->set_column(1, 6, 20);
 
         $rowindex = 0;
         if (!empty($context['has_ai_usage'])) {
@@ -218,6 +221,7 @@ class AiSummaryHelper {
                 get_string('ai_prompt_tokens', 'mod_plugnmeet'),
                 get_string('ai_completion_tokens', 'mod_plugnmeet'),
                 get_string('ai_total_tokens', 'mod_plugnmeet'),
+                get_string('ai_text_items', 'mod_plugnmeet'),
                 get_string('ai_billed_audio', 'mod_plugnmeet'),
                 get_string('ai_estimated_cost', 'mod_plugnmeet'),
             ];
@@ -231,8 +235,9 @@ class AiSummaryHelper {
                 $sheet->write_number($rowindex, 1, (int)$usage['prompt_tokens']);
                 $sheet->write_number($rowindex, 2, (int)$usage['completion_tokens']);
                 $sheet->write_number($rowindex, 3, (int)$usage['total_tokens']);
-                $sheet->write_string($rowindex, 4, (string)($usage['audio_formatted'] ?? ''));
-                $sheet->write_string($rowindex, 5, (string)$usage['estimated_cost']);
+                $sheet->write_string($rowindex, 4, (string)($usage['text_items_formatted'] ?? ''));
+                $sheet->write_string($rowindex, 5, (string)($usage['audio_formatted'] ?? ''));
+                $sheet->write_string($rowindex, 6, (string)$usage['estimated_cost']);
             }
 
             $rowindex++;
@@ -240,8 +245,9 @@ class AiSummaryHelper {
             $sheet->write_number($rowindex, 1, (int)($context['usage_total_prompt_tokens'] ?? 0), $bold);
             $sheet->write_number($rowindex, 2, (int)($context['usage_total_completion_tokens'] ?? 0), $bold);
             $sheet->write_number($rowindex, 3, (int)($context['usage_total_tokens'] ?? 0), $bold);
-            $sheet->write_string($rowindex, 4, (string)($context['usage_total_audio_formatted'] ?? ''), $bold);
-            $sheet->write_string($rowindex, 5, (string)($context['usage_total_estimated_cost'] ?? ''), $bold);
+            $sheet->write_number($rowindex, 4, (int)($context['usage_total_text_items'] ?? 0), $bold);
+            $sheet->write_string($rowindex, 5, (string)($context['usage_total_audio_formatted'] ?? ''), $bold);
+            $sheet->write_string($rowindex, 6, (string)($context['usage_total_estimated_cost'] ?? ''), $bold);
         }
 
         if (!empty($context['has_avatar_usage'])) {

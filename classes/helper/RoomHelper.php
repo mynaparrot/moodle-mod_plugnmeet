@@ -247,6 +247,22 @@ class RoomHelper {
     }
 
     /**
+     * Formats the billed text-item count with its own price (from micros) when one was charged.
+     *
+     * @param int $items
+     * @param int $costmicros
+     * @return string
+     */
+    public static function format_text_items(int $items, int $costmicros = 0): string {
+        if ($items < 1) {
+            return '';
+        }
+        return $costmicros > 0
+            ? number_format($items) . ' (' . number_format($costmicros / 1000000, 4) . ')'
+            : number_format($items);
+    }
+
+    /**
      * Builds the per-role usage rows and totals of an AI session summary.
      *
      * A role can be billed per token or per audio duration (live sessions and the
@@ -270,6 +286,7 @@ class RoomHelper {
         $completiontokens = 0;
         $totaltokens = 0;
         $audiomillis = 0;
+        $textitems = 0;
         $totalcost = 0.0;
         $hascost = false;
         $hasunpriced = false;
@@ -281,6 +298,7 @@ class RoomHelper {
 
             $breakdown = (array)($usage['breakdown'] ?? []);
             $rowaudio = (int)($breakdown['audio_millis'] ?? 0) + (int)($breakdown['speech_eval_audio_millis'] ?? 0);
+            $rowtextitems = (int)($breakdown['text_items'] ?? 0);
             $rowhascost = array_key_exists('total_tokens_estimated_cost', $usage);
             $rowcost = $rowhascost ? (float)$usage['total_tokens_estimated_cost'] : 0.0;
 
@@ -290,6 +308,8 @@ class RoomHelper {
                 'prompt_tokens' => (int)($usage['prompt_tokens'] ?? 0),
                 'completion_tokens' => (int)($usage['completion_tokens'] ?? 0),
                 'total_tokens' => (int)($usage['total_tokens'] ?? 0),
+                'has_text_items' => $rowtextitems > 0,
+                'text_items_formatted' => self::format_text_items($rowtextitems, (int)($breakdown['text_items_cost_micros'] ?? 0)),
                 'has_audio' => $rowaudio > 0,
                 'audio_formatted' => $rowaudio > 0 ? self::format_duration(max(1, intdiv($rowaudio, 1000))) : '',
                 'has_cost' => $rowhascost,
@@ -302,6 +322,7 @@ class RoomHelper {
             $completiontokens += (int)($usage['completion_tokens'] ?? 0);
             $totaltokens += (int)($usage['total_tokens'] ?? 0);
             $audiomillis += $rowaudio;
+            $textitems += $rowtextitems;
             if ($rowhascost) {
                 $totalcost += $rowcost;
                 $hascost = true;
@@ -323,6 +344,8 @@ class RoomHelper {
         return [
             'has_ai_usage' => !empty($rows),
             'ai_usage' => $rows,
+            'has_ai_usage_text_items' => $textitems > 0,
+            'usage_total_text_items' => $textitems,
             'has_ai_usage_audio' => $audiomillis > 0,
             'usage_total_prompt_tokens' => $prompttokens,
             'usage_total_completion_tokens' => $completiontokens,
@@ -366,6 +389,7 @@ class RoomHelper {
         $completiontokens = 0;
         $totaltokens = 0;
         $audiomillis = 0;
+        $textitems = 0;
 
         foreach ($labels as $role => $label) {
             $prompt = (int)($breakdown[$role . '_prompt_tokens'] ?? 0);
@@ -375,8 +399,9 @@ class RoomHelper {
                 'speech_eval' => (int)($breakdown['speech_eval_audio_millis'] ?? 0),
                 default => 0,
             };
+            $rowtextitems = $role === 'session' ? (int)($breakdown['text_items'] ?? 0) : 0;
 
-            if ($prompt === 0 && $completion === 0 && $audio === 0) {
+            if ($prompt === 0 && $completion === 0 && $audio === 0 && $rowtextitems === 0) {
                 continue;
             }
 
@@ -385,6 +410,8 @@ class RoomHelper {
                 'prompt_tokens' => $prompt,
                 'completion_tokens' => $completion,
                 'total_tokens' => $prompt + $completion,
+                'has_text_items' => $rowtextitems > 0,
+                'text_items' => $rowtextitems,
                 'has_audio' => $audio > 0,
                 'audio_formatted' => $audio > 0 ? self::format_duration(max(1, intdiv($audio, 1000))) : '',
             ];
@@ -393,15 +420,18 @@ class RoomHelper {
             $completiontokens += $completion;
             $totaltokens += $prompt + $completion;
             $audiomillis += $audio;
+            $textitems += $rowtextitems;
         }
 
         return [
             'rows' => $rows,
             'has_rows' => !empty($rows),
+            'has_text_items' => $textitems > 0,
             'has_audio' => $audiomillis > 0,
             'total_prompt_tokens' => $prompttokens,
             'total_completion_tokens' => $completiontokens,
             'total_tokens' => $totaltokens,
+            'total_text_items' => $textitems,
             'total_audio_formatted' => $audiomillis > 0
                 ? self::format_duration(max(1, intdiv($audiomillis, 1000))) : '',
         ];

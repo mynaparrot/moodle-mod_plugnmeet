@@ -199,10 +199,12 @@ class artifacts_controller {
                 $breakdown = RoomHelper::build_usage_breakdown_rows((array)$usage->getBreakdown());
                 $context['has_usage_breakdown'] = $breakdown['has_rows'];
                 $context['usage_breakdown'] = $breakdown['rows'];
+                $context['usage_breakdown_has_text_items'] = $breakdown['has_text_items'];
                 $context['usage_breakdown_has_audio'] = $breakdown['has_audio'];
                 $context['usage_breakdown_total_prompt_tokens'] = $breakdown['total_prompt_tokens'];
                 $context['usage_breakdown_total_completion_tokens'] = $breakdown['total_completion_tokens'];
                 $context['usage_breakdown_total_tokens'] = $breakdown['total_tokens'];
+                $context['usage_breakdown_total_text_items'] = $breakdown['total_text_items'];
                 $context['usage_breakdown_total_audio_formatted'] = $breakdown['total_audio_formatted'];
                 $context['has_usage_billing_note'] = !$usage->hasTotalTokensEstimatedCost();
             }

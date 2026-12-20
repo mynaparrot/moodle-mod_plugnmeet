@@ -153,6 +153,7 @@
             }
         ],
         "has_ai_usage": true,
+        "has_ai_usage_text_items": true,
         "has_ai_usage_audio": true,
         "ai_usage": [
             {
@@ -161,6 +162,8 @@
                 "prompt_tokens": 0,
                 "completion_tokens": 0,
                 "total_tokens": 0,
+                "has_text_items": true,
+                "text_items_formatted": "14 (0.0042)",
                 "has_audio": true,
                 "audio_formatted": "4m 12s",
                 "has_cost": true,
@@ -170,6 +173,7 @@
         "usage_total_prompt_tokens": 1200,
         "usage_total_completion_tokens": 800,
         "usage_total_tokens": 2000,
+        "usage_total_text_items": 14,
         "usage_total_audio_formatted": "4m 12s",
         "usage_total_estimated_cost": "0.0032",
         "has_unpriced_usage": false,
@@ -587,6 +591,7 @@
             <tr>
                 <th>{{#str}}ai_role, mod_plugnmeet{{/str}}</th>
                 <th class="text-center">{{#str}}ai_total_tokens, mod_plugnmeet{{/str}}</th>
+                {{#has_ai_usage_text_items}}<th class="text-center">{{#str}}ai_text_items, mod_plugnmeet{{/str}}</th>{{/has_ai_usage_text_items}}
                 {{#has_ai_usage_audio}}<th class="text-center">{{#str}}ai_billed_audio, mod_plugnmeet{{/str}}</th>{{/has_ai_usage_audio}}
                 <th class="text-center">{{#str}}ai_estimated_cost, mod_plugnmeet{{/str}}</th>
             </tr>
@@ -596,6 +601,7 @@
             <tr>
                 <td>{{role_label}}</td>
                 <td class="text-center">{{total_tokens}}</td>
+                {{#has_ai_usage_text_items}}<td class="text-center">{{#has_text_items}}{{text_items_formatted}}{{/has_text_items}}</td>{{/has_ai_usage_text_items}}
                 {{#has_ai_usage_audio}}<td class="text-center">{{#has_audio}}{{audio_formatted}}{{/has_audio}}</td>{{/has_ai_usage_audio}}
                 <td class="text-center">{{estimated_cost}}</td>
             </tr>
@@ -605,6 +611,7 @@
             <tr>
                 <td>{{#str}}total{{/str}}</td>
                 <td class="text-center">{{usage_total_tokens}}</td>
+                {{#has_ai_usage_text_items}}<td class="text-center">{{usage_total_text_items}}</td>{{/has_ai_usage_text_items}}
                 {{#has_ai_usage_audio}}<td class="text-center">{{usage_total_audio_formatted}}</td>{{/has_ai_usage_audio}}
                 <td class="text-center">{{usage_total_estimated_cost}}</td>
             </tr>
