@@ -782,6 +782,7 @@ $string['ai_role'] = 'Роль';
 $string['ai_prompt_tokens'] = 'Токени запитів';
 $string['ai_completion_tokens'] = 'Токени завершення';
 $string['ai_total_tokens'] = 'Загальна кількість токенів';
+$string['ai_text_items'] = 'Text items';
 $string['ai_billed_audio'] = 'Аудіо з оплатою';
 $string['ai_usage_breakdown'] = 'Розподіл використання';
 $string['ai_estimated_cost'] = 'Орієнтовна вартість';
