@@ -782,6 +782,7 @@ $string['ai_role'] = 'Função';
 $string['ai_prompt_tokens'] = 'Tokens de entrada';
 $string['ai_completion_tokens'] = 'Tokens de saída';
 $string['ai_total_tokens'] = 'Total de tokens';
+$string['ai_text_items'] = 'Text items';
 $string['ai_billed_audio'] = 'Áudio faturado';
 $string['ai_usage_breakdown'] = 'Distribuição de utilização';
 $string['ai_estimated_cost'] = 'Custo estimado';
