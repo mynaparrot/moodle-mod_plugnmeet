@@ -782,6 +782,7 @@ $string['ai_role'] = 'Rol';
 $string['ai_prompt_tokens'] = 'Prompttokens';
 $string['ai_completion_tokens'] = 'Completion tokens';
 $string['ai_total_tokens'] = 'Totaal aantal tokens';
+$string['ai_text_items'] = 'Text items';
 $string['ai_billed_audio'] = 'Gefactureerde audio';
 $string['ai_usage_breakdown'] = 'Gebruiksverdeling';
 $string['ai_estimated_cost'] = 'Geschatte kosten';
