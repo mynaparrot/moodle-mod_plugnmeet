@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit02800703cf4ded342395cdb71f69a4d7
+class ComposerStaticInita9a9c77f165abb49e0d9ecf46f1aa727
 {
     public static $files = array (
         '6e3fae29631ef280660b3cdad06f25a8' => __DIR__ . '/..' . '/symfony/deprecation-contracts/function.php',
@@ -183,6 +183,7 @@ class ComposerStaticInit02800703cf4ded342395cdb71f69a4d7
         'GPBMetadata\\PlugnmeetCommon' => __DIR__ . '/../..' . '/src/gen/GPBMetadata/PlugnmeetCommon.php',
         'GPBMetadata\\PlugnmeetCommonApi' => __DIR__ . '/../..' . '/src/gen/GPBMetadata/PlugnmeetCommonApi.php',
         'GPBMetadata\\PlugnmeetCreateRoom' => __DIR__ . '/../..' . '/src/gen/GPBMetadata/PlugnmeetCreateRoom.php',
+        'GPBMetadata\\PlugnmeetCreateRoomInsights' => __DIR__ . '/../..' . '/src/gen/GPBMetadata/PlugnmeetCreateRoomInsights.php',
         'GPBMetadata\\PlugnmeetDatamessage' => __DIR__ . '/../..' . '/src/gen/GPBMetadata/PlugnmeetDatamessage.php',
         'GPBMetadata\\PlugnmeetGenToken' => __DIR__ . '/../..' . '/src/gen/GPBMetadata/PlugnmeetGenToken.php',
         'GPBMetadata\\PlugnmeetIngress' => __DIR__ . '/../..' . '/src/gen/GPBMetadata/PlugnmeetIngress.php',
@@ -445,6 +446,7 @@ class ComposerStaticInit02800703cf4ded342395cdb71f69a4d7
         'Livekit\\DataTrackSchemaEncoding\\WellKnownSchemaEncoding' => __DIR__ . '/../..' . '/src/gen/Livekit/DataTrackSchemaEncoding/WellKnownSchemaEncoding.php',
         'Livekit\\DataTrackSchemaId' => __DIR__ . '/../..' . '/src/gen/Livekit/DataTrackSchemaId.php',
         'Livekit\\DataTrackSubscriptionOptions' => __DIR__ . '/../..' . '/src/gen/Livekit/DataTrackSubscriptionOptions.php',
+        'Livekit\\DependencyDescriptorForwarderState' => __DIR__ . '/../..' . '/src/gen/Livekit/DependencyDescriptorForwarderState.php',
         'Livekit\\DisabledCodecs' => __DIR__ . '/../..' . '/src/gen/Livekit/DisabledCodecs.php',
         'Livekit\\DisconnectReason' => __DIR__ . '/../..' . '/src/gen/Livekit/DisconnectReason.php',
         'Livekit\\EncryptedPacket' => __DIR__ . '/../..' . '/src/gen/Livekit/EncryptedPacket.php',
@@ -475,6 +477,7 @@ class ComposerStaticInit02800703cf4ded342395cdb71f69a4d7
         'Livekit\\RTPStats' => __DIR__ . '/../..' . '/src/gen/Livekit/RTPStats.php',
         'Livekit\\ReconnectReason' => __DIR__ . '/../..' . '/src/gen/Livekit/ReconnectReason.php',
         'Livekit\\Room' => __DIR__ . '/../..' . '/src/gen/Livekit/Room.php',
+        'Livekit\\RoomEndReason' => __DIR__ . '/../..' . '/src/gen/Livekit/RoomEndReason.php',
         'Livekit\\RpcAck' => __DIR__ . '/../..' . '/src/gen/Livekit/RpcAck.php',
         'Livekit\\RpcError' => __DIR__ . '/../..' . '/src/gen/Livekit/RpcError.php',
         'Livekit\\RpcRequest' => __DIR__ . '/../..' . '/src/gen/Livekit/RpcRequest.php',
@@ -502,6 +505,37 @@ class ComposerStaticInit02800703cf4ded342395cdb71f69a4d7
         'Livekit\\VideoLayer\\Mode' => __DIR__ . '/../..' . '/src/gen/Livekit/VideoLayer/Mode.php',
         'Livekit\\VideoQuality' => __DIR__ . '/../..' . '/src/gen/Livekit/VideoQuality.php',
         'Livekit\\WebhookConfig' => __DIR__ . '/../..' . '/src/gen/Livekit/WebhookConfig.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentAutoSessionConfig' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentAutoSessionConfig.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentPauseReq' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentPauseReq.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentRedelegateReq' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentRedelegateReq.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentResumeReq' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentResumeReq.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentRuntimeState' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentRuntimeState.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentSendContextReq' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentSendContextReq.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentSessionMode' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentSessionMode.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentSessionSummary' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentSessionSummary.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentStartReq' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentStartReq.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentStateMsg' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentStateMsg.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentStatusReq' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentStatusReq.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentStatusRes' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentStatusRes.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentStopReq' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentStopReq.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentSummaryActivity' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentSummaryActivity.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentSummaryContinuation' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentSummaryContinuation.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentSummaryEvaluation' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentSummaryEvaluation.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentSummaryNextStep' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentSummaryNextStep.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentSummaryProgressEntry' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentSummaryProgressEntry.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentSummaryPronunciationIssue' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentSummaryPronunciationIssue.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentSummaryQuizEvaluation' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentSummaryQuizEvaluation.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentSummaryQuizQuestion' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentSummaryQuizQuestion.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentSummarySession' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentSummarySession.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentSummarySpeechAttempt' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentSummarySpeechAttempt.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentSummarySpeechEvaluation' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentSummarySpeechEvaluation.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentSummarySpeechParticipant' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentSummarySpeechParticipant.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentSummaryWorkspaceActivity' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentSummaryWorkspaceActivity.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentToolCallMsg' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentToolCallMsg.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentToolResultMsg' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentToolResultMsg.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentTranscript' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentTranscript.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentTranscriptEntry' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentTranscriptEntry.php',
+        'Mynaparrot\\PlugnmeetProto\\AIAgentWhiteboardSceneMsg' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/AIAgentWhiteboardSceneMsg.php',
         'Mynaparrot\\PlugnmeetProto\\ActivatePollsReq' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/ActivatePollsReq.php',
         'Mynaparrot\\PlugnmeetProto\\ActiveRoomInfo' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/ActiveRoomInfo.php',
         'Mynaparrot\\PlugnmeetProto\\ActiveRoomInfoRes' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/ActiveRoomInfoRes.php',
@@ -543,6 +577,9 @@ class ComposerStaticInit02800703cf4ded342395cdb71f69a4d7
         'Mynaparrot\\PlugnmeetProto\\CommonNotifyEvent' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/CommonNotifyEvent.php',
         'Mynaparrot\\PlugnmeetProto\\CommonResponse' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/CommonResponse.php',
         'Mynaparrot\\PlugnmeetProto\\CopyrightConf' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/CopyrightConf.php',
+        'Mynaparrot\\PlugnmeetProto\\CountdownTimerFeatures' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/CountdownTimerFeatures.php',
+        'Mynaparrot\\PlugnmeetProto\\CountdownTimerReq' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/CountdownTimerReq.php',
+        'Mynaparrot\\PlugnmeetProto\\CountdownTimerTask' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/CountdownTimerTask.php',
         'Mynaparrot\\PlugnmeetProto\\CreateBreakoutRoomsReq' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/CreateBreakoutRoomsReq.php',
         'Mynaparrot\\PlugnmeetProto\\CreateIngressReq' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/CreateIngressReq.php',
         'Mynaparrot\\PlugnmeetProto\\CreateIngressRes' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/CreateIngressRes.php',
@@ -568,6 +605,8 @@ class ComposerStaticInit02800703cf4ded342395cdb71f69a4d7
         'Mynaparrot\\PlugnmeetProto\\ExternalBroadcastingFeatures' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/ExternalBroadcastingFeatures.php',
         'Mynaparrot\\PlugnmeetProto\\ExternalDisplayLinkReq' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/ExternalDisplayLinkReq.php',
         'Mynaparrot\\PlugnmeetProto\\ExternalDisplayLinkTask' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/ExternalDisplayLinkTask.php',
+        'Mynaparrot\\PlugnmeetProto\\ExternalMCPServerConfig' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/ExternalMCPServerConfig.php',
+        'Mynaparrot\\PlugnmeetProto\\ExternalMCPServerScope' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/ExternalMCPServerScope.php',
         'Mynaparrot\\PlugnmeetProto\\ExternalMediaPlayerFeatures' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/ExternalMediaPlayerFeatures.php',
         'Mynaparrot\\PlugnmeetProto\\ExternalMediaPlayerReq' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/ExternalMediaPlayerReq.php',
         'Mynaparrot\\PlugnmeetProto\\ExternalMediaPlayerTask' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/ExternalMediaPlayerTask.php',
@@ -601,6 +640,10 @@ class ComposerStaticInit02800703cf4ded342395cdb71f69a4d7
         'Mynaparrot\\PlugnmeetProto\\IncreaseBreakoutRoomDurationReq' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/IncreaseBreakoutRoomDurationReq.php',
         'Mynaparrot\\PlugnmeetProto\\IngressFeatures' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/IngressFeatures.php',
         'Mynaparrot\\PlugnmeetProto\\IngressInput' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/IngressInput.php',
+        'Mynaparrot\\PlugnmeetProto\\InsightsAIAgentActivityRules' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/InsightsAIAgentActivityRules.php',
+        'Mynaparrot\\PlugnmeetProto\\InsightsAIAgentAvatarConfig' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/InsightsAIAgentAvatarConfig.php',
+        'Mynaparrot\\PlugnmeetProto\\InsightsAIAgentCustomProvider' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/InsightsAIAgentCustomProvider.php',
+        'Mynaparrot\\PlugnmeetProto\\InsightsAIAgentFeatures' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/InsightsAIAgentFeatures.php',
         'Mynaparrot\\PlugnmeetProto\\InsightsAIFeatures' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/InsightsAIFeatures.php',
         'Mynaparrot\\PlugnmeetProto\\InsightsAIMeetingSummarizationConfigReq' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/InsightsAIMeetingSummarizationConfigReq.php',
         'Mynaparrot\\PlugnmeetProto\\InsightsAIMeetingSummarizationFeatures' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/InsightsAIMeetingSummarizationFeatures.php',
@@ -662,15 +705,20 @@ class ComposerStaticInit02800703cf4ded342395cdb71f69a4d7
         'Mynaparrot\\PlugnmeetProto\\NatsSystemNotification' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/NatsSystemNotification.php',
         'Mynaparrot\\PlugnmeetProto\\NatsSystemNotificationTypes' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/NatsSystemNotificationTypes.php',
         'Mynaparrot\\PlugnmeetProto\\NatsUserMetadataUpdate' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/NatsUserMetadataUpdate.php',
+        'Mynaparrot\\PlugnmeetProto\\NotepadExportFormat' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/NotepadExportFormat.php',
+        'Mynaparrot\\PlugnmeetProto\\NotepadExportReq' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/NotepadExportReq.php',
         'Mynaparrot\\PlugnmeetProto\\NotifyEventRoom' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/NotifyEventRoom.php',
         'Mynaparrot\\PlugnmeetProto\\PastRoomInfo' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/PastRoomInfo.php',
         'Mynaparrot\\PlugnmeetProto\\PlugNmeetToRecorder' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/PlugNmeetToRecorder.php',
         'Mynaparrot\\PlugnmeetProto\\PlugNmeetTokenClaims' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/PlugNmeetTokenClaims.php',
         'Mynaparrot\\PlugnmeetProto\\PollInfo' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/PollInfo.php',
+        'Mynaparrot\\PlugnmeetProto\\PollRespondent' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/PollRespondent.php',
         'Mynaparrot\\PlugnmeetProto\\PollResponse' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/PollResponse.php',
+        'Mynaparrot\\PlugnmeetProto\\PollResponsesDetails' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/PollResponsesDetails.php',
         'Mynaparrot\\PlugnmeetProto\\PollResponsesResult' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/PollResponsesResult.php',
         'Mynaparrot\\PlugnmeetProto\\PollResponsesResultOptions' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/PollResponsesResultOptions.php',
         'Mynaparrot\\PlugnmeetProto\\PollShare' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/PollShare.php',
+        'Mynaparrot\\PlugnmeetProto\\PollTextAnswerResult' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/PollTextAnswerResult.php',
         'Mynaparrot\\PlugnmeetProto\\PollsFeatures' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/PollsFeatures.php',
         'Mynaparrot\\PlugnmeetProto\\PollsStats' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/PollsStats.php',
         'Mynaparrot\\PlugnmeetProto\\PreassignedBreakoutRoom' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/PreassignedBreakoutRoom.php',
@@ -733,6 +781,7 @@ class ComposerStaticInit02800703cf4ded342395cdb71f69a4d7
         'Mynaparrot\\PlugnmeetProto\\UserRaisedHand' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/UserRaisedHand.php',
         'Mynaparrot\\PlugnmeetProto\\VerifyTokenReq' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/VerifyTokenReq.php',
         'Mynaparrot\\PlugnmeetProto\\VerifyTokenRes' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/VerifyTokenRes.php',
+        'Mynaparrot\\PlugnmeetProto\\WaitingQueueInfo' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/WaitingQueueInfo.php',
         'Mynaparrot\\PlugnmeetProto\\WaitingRoomFeatures' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/WaitingRoomFeatures.php',
         'Mynaparrot\\PlugnmeetProto\\WhiteboardFeatures' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/WhiteboardFeatures.php',
         'Mynaparrot\\PlugnmeetProto\\WhiteboardShare' => __DIR__ . '/../..' . '/src/gen/Mynaparrot/PlugnmeetProto/WhiteboardShare.php',
@@ -847,6 +896,7 @@ class ComposerStaticInit02800703cf4ded342395cdb71f69a4d7
         'Ramsey\\Uuid\\Generator\\TimeGeneratorFactory' => __DIR__ . '/..' . '/ramsey/uuid/src/Generator/TimeGeneratorFactory.php',
         'Ramsey\\Uuid\\Generator\\TimeGeneratorInterface' => __DIR__ . '/..' . '/ramsey/uuid/src/Generator/TimeGeneratorInterface.php',
         'Ramsey\\Uuid\\Generator\\UnixTimeGenerator' => __DIR__ . '/..' . '/ramsey/uuid/src/Generator/UnixTimeGenerator.php',
+        'Ramsey\\Uuid\\Generator\\UnixTimeSequence' => __DIR__ . '/..' . '/ramsey/uuid/src/Generator/UnixTimeSequence.php',
         'Ramsey\\Uuid\\Guid\\Fields' => __DIR__ . '/..' . '/ramsey/uuid/src/Guid/Fields.php',
         'Ramsey\\Uuid\\Guid\\Guid' => __DIR__ . '/..' . '/ramsey/uuid/src/Guid/Guid.php',
         'Ramsey\\Uuid\\Guid\\GuidBuilder' => __DIR__ . '/..' . '/ramsey/uuid/src/Guid/GuidBuilder.php',
@@ -912,9 +962,9 @@ class ComposerStaticInit02800703cf4ded342395cdb71f69a4d7
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit02800703cf4ded342395cdb71f69a4d7::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit02800703cf4ded342395cdb71f69a4d7::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit02800703cf4ded342395cdb71f69a4d7::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInita9a9c77f165abb49e0d9ecf46f1aa727::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInita9a9c77f165abb49e0d9ecf46f1aa727::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInita9a9c77f165abb49e0d9ecf46f1aa727::$classMap;
 
         }, null, ClassLoader::class);
     }
