@@ -52,6 +52,13 @@ $string['plugnmeetname_help'] = 'Aiuto di esempio personalizzato';
 $string['subplugintype_pnmext'] = 'Estensione PlugNmeet';
 $string['subplugintype_pnmext_plural'] = 'Estensioni PlugNmeet';
 
+// Cache definitions.
+$string['cachedef_analytics_data'] = 'Analytics data';
+$string['cachedef_artifact_info'] = 'Artifact information';
+$string['cachedef_artifacts_list'] = 'List of artifacts';
+$string['cachedef_recording_info'] = 'Recording information';
+$string['cachedef_recordings_list'] = 'List of recordings';
+
 // Admin Settings
 $string['api_config'] = 'Configurazione API';
 $string['server_url'] = 'URL server PlugNmeet';
