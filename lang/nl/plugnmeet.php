@@ -52,6 +52,13 @@ $string['plugnmeetname_help'] = 'Hulp bij aangepaste voorbeelden';
 $string['subplugintype_pnmext'] = 'PlugNmeet-uitbreiding';
 $string['subplugintype_pnmext_plural'] = 'PlugNmeet-extensies';
 
+// Cache definitions.
+$string['cachedef_analytics_data'] = 'Analytics data';
+$string['cachedef_artifact_info'] = 'Artifact information';
+$string['cachedef_artifacts_list'] = 'List of artifacts';
+$string['cachedef_recording_info'] = 'Recording information';
+$string['cachedef_recordings_list'] = 'List of recordings';
+
 // Admin Settings
 $string['api_config'] = 'API-configuratie';
 $string['server_url'] = 'PlugNmeet-server-URL';
